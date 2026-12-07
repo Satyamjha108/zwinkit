@@ -2,6 +2,9 @@ node_modules/
 uploads/*
 !uploads/.gitkeep
 data/store.json
+android/build/
+android/variants/
+android/*.keystore
 .netlify/
 .DS_Store
 *.log

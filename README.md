@@ -6,6 +6,8 @@ An **Essentials of Entrepreneurship (EE)** venture prototype built specifically 
 - **Campus Pitch Website:** https://zwinkit-sandip.netlify.app/
 - **Student App (Installable PWA):** https://zwinkit-sandip.netlify.app/app.html
 - **Shopkeeper & Runner Console:** https://zwinkit-sandip.netlify.app/shopkeeper.html
+- **Student Android APK:** https://zwinkit-sandip.netlify.app/downloads/zwinkit-student.apk (`public/downloads/zwinkit-student.apk`)
+- **Shopkeeper Android APK:** https://zwinkit-sandip.netlify.app/downloads/zwinkit-shopkeeper.apk (`public/downloads/zwinkit-shopkeeper.apk`)
 
 ## Architecture (Separated Apps)
 1. **Campus Website (`public/index.html`):** Problem-solution pitch, interactive Sandip University Mahiravani delivery grid map, and EE Business Blueprint.
