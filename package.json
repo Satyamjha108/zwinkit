@@ -1,0 +1,22 @@
+{
+  "name": "zwinkit-campus",
+  "version": "1.0.0",
+  "description": "Zwinkit — Blinkit + Zomato + Print-on-Demand for Sandip University, Nashik (Essentials of Entrepreneurship Project)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "zwinkit",
+    "sandip-university",
+    "nashik",
+    "campus-delivery",
+    "entrepreneurship"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.0"
+  }
+}
