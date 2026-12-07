@@ -3,25 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FF6B00">
   <meta name="description" content="Zwinkit — Blinkit + Zomato + Print-on-Demand built for Sandip University, Nashik (Mahiravani Campus).">
-  <title>Zwinkit | Sandip University Nashik Campus Delivery &amp; Print App</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
-  <link rel="manifest" href="/manifest.webmanifest">
+  <title>Zwinkit | Sandip University Nashik Campus Delivery &amp; Print Platform</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 
-  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
-
   <header class="site-header">
     <div class="header-inner">
-      <a href="#website" class="brand" data-nav="website">
-        <img src="/assets/icon.svg" alt="" width="38" height="38" class="brand-logo">
+      <a href="./index.html" class="brand">
+        <img src="./assets/icon.svg" alt="" width="38" height="38" class="brand-logo">
         <span class="brand-text">
           <span class="brand-name">Zwinkit</span>
           <span class="brand-sub">Sandip University, Nashik</span>
@@ -29,627 +28,230 @@
       </a>
 
       <nav class="primary-nav" aria-label="Primary">
-        <button type="button" class="nav-pill is-active" data-view-target="website">Campus Pitch</button>
-        <button type="button" class="nav-pill" data-view-target="app">Student App</button>
-        <button type="button" class="nav-pill" data-view-target="vendor">Shopkeeper Portal</button>
+        <a href="#pillars-heading" class="nav-link-pill is-active">Overview</a>
+        <a href="#map-heading" class="nav-link-pill">Campus Grid</a>
+        <a href="#ee-heading" class="nav-link-pill">EE Blueprint</a>
+        <a href="./app.html" class="nav-link-pill">Student App</a>
+        <a href="./shopkeeper.html" class="nav-link-pill">Shopkeeper App</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" id="install-pwa-btn" class="btn-ghost btn-sm" hidden>Install App</button>
-        <button type="button" id="open-cart-btn" class="cart-trigger" aria-label="Open campus cart">
-          <span class="cart-icon" aria-hidden="true">🛒</span>
-          <span id="header-cart-count" class="cart-badge">0</span>
-          <span id="header-cart-total" class="cart-total-label">₹0</span>
-        </button>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-pressed="false">🌙 Dark Glass</button>
+        <a href="./app.html" class="btn-primary btn-sm">Open Student App &rarr;</a>
       </div>
     </div>
   </header>
 
   <main id="main-content" tabindex="-1">
-    <!-- =========================================================
-         VIEW 1: WEBSITE & EE ENTREPRENEURSHIP PITCH
-    ========================================================== -->
-    <section id="view-website" class="view-panel is-active" aria-label="Zwinkit Campus Overview">
-      <div class="hero">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">Essentials of Entrepreneurship (EE) Project &bull; Mahiravani Campus</p>
-            <h1>Blinkit + Zomato + Printouts.<br><span class="text-gradient">Built for Sandip University.</span></h1>
-            <p class="hero-lead">
-              Our campus spans <strong>250+ acres</strong>. Walking <strong>2 km</strong> just for a ₹10 pen, a cold drink, a printout, or lunch when you skip the mess wastes time and energy. And calling the canteen? <em>&ldquo;The person you are calling is busy.&rdquo;</em> Zwinkit replaces busy phone calls with 12-minute hostel &amp; block delivery.
-            </p>
-            <div class="hero-cta-row">
-              <button type="button" class="btn-primary btn-lg" data-view-target="app" data-app-tab="catalog">
-                Launch Student App ⚡
-              </button>
-              <button type="button" class="btn-secondary btn-lg" data-view-target="app" data-app-tab="print">
-                Upload &amp; Print PDF 🖨️
-              </button>
-              <button type="button" class="btn-outline btn-lg" data-view-target="vendor">
-                Demo Shopkeeper Queue 🏪
-              </button>
-            </div>
-            <dl class="hero-stats">
-              <div class="stat-box">
-                <dt>Avg Walk Saved</dt>
-                <dd id="metric-walk-saved">1.7 km / order</dd>
-              </div>
-              <div class="stat-box">
-                <dt>Campus Drop ETA</dt>
-                <dd>8–13 mins</dd>
-              </div>
-              <div class="stat-box">
-                <dt>Busy Lines</dt>
-                <dd>0% (Live Queue)</dd>
-              </div>
-            </dl>
+    <section class="hero glass-panel" aria-label="Zwinkit Campus Overview">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Essentials of Entrepreneurship (EE) Venture &bull; Mahiravani Campus</p>
+          <h1>Blinkit + Zomato + Printouts.<br><span class="text-gradient">Built for Sandip University.</span></h1>
+          <p class="hero-lead">
+            Our campus spans <strong>250+ acres</strong>. Walking <strong>2 km</strong> just for a ₹10 pen, a cold drink, a printout, or lunch when you skip the mess wastes time and energy. And calling the canteen? <em>&ldquo;The person you are calling is busy.&rdquo;</em> Zwinkit replaces busy phone calls with 12-minute hostel &amp; block delivery.
+          </p>
+          <div class="hero-cta-row">
+            <a href="./app.html" class="btn-primary btn-lg">Launch Student App ⚡</a>
+            <a href="./app.html#print" class="btn-secondary btn-lg">Upload &amp; Print PDF 🖨️</a>
+            <a href="./shopkeeper.html" class="btn-outline btn-lg">Shopkeeper Partner App 🏪</a>
           </div>
+          <dl class="hero-stats">
+            <div class="stat-box glass-card">
+              <dt>Avg Walk Saved</dt>
+              <dd>1.7 km / order</dd>
+            </div>
+            <div class="stat-box glass-card">
+              <dt>Campus Drop ETA</dt>
+              <dd>8–13 mins</dd>
+            </div>
+            <div class="stat-box glass-card">
+              <dt>Busy Lines</dt>
+              <dd>0% (Live Queue)</dd>
+            </div>
+          </dl>
+        </div>
 
-          <div class="hero-showcase">
-            <div class="phone-mockup" aria-label="Interactive Phone Preview">
-              <div class="phone-notch" aria-hidden="true"></div>
-              <div class="phone-screen">
-                <div class="phone-top">
-                  <span class="pill-live"><span class="dot-pulse"></span> Live on Campus</span>
-                  <span class="mono-id">Mahiravani, 422213</span>
+        <div class="hero-showcase">
+          <div class="phone-mockup" aria-label="Interactive Phone Preview">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="phone-top">
+                <span class="pill-live"><span class="dot-pulse"></span> Live on Campus</span>
+                <span class="mono-id">Mahiravani, 422213</span>
+              </div>
+              <div class="phone-card-highlight">
+                <p class="phone-label">Right Now in Boys' Hostel B</p>
+                <p class="phone-order-title">1x Butterflow Pen Pack + Misal Pav + 12p Printout</p>
+                <p class="phone-meta">Delivered together in <strong>11 mins</strong> &bull; Saved 2.0 km walk</p>
+              </div>
+              <div class="phone-comparison">
+                <div class="compare-bad">
+                  <h3>❌ Old Phone-Call Way</h3>
+                  <p>&ldquo;Line is busy&rdquo; when 5 students call at 1:15 PM break. Wrong room notes. No printout preview.</p>
                 </div>
-                <div class="phone-card-highlight">
-                  <p class="phone-label">Right Now in Boys' Hostel B</p>
-                  <p class="phone-order-title">1x Butterflow Pen Pack + Misal Pav + 12p Printout</p>
-                  <p class="phone-meta">Delivered together in <strong>11 mins</strong> &bull; Saved 2.0 km walk</p>
-                </div>
-                <div class="phone-comparison">
-                  <div class="compare-bad">
-                    <h3>❌ Old Phone-Call Way</h3>
-                    <p>&ldquo;Line is busy&rdquo; when 5 students call at 1:15 PM break. Wrong room notes. No printout preview.</p>
-                  </div>
-                  <div class="compare-good">
-                    <h3>✅ Zwinkit Digital Queue</h3>
-                    <p>100 students order together. Instant UPI/COD, exact block pin, live runner tracking.</p>
-                  </div>
-                </div>
-                <button type="button" class="btn-primary btn-full" data-view-target="app" data-app-tab="catalog">
-                  Open Live App Prototype &rarr;
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Three Core Pillars -->
-      <section class="section-block" aria-labelledby="pillars-heading">
-        <div class="section-head">
-          <h2 id="pillars-heading">One Campus Super-App. Three Daily Frustrations Solved.</h2>
-          <p>Why download separate apps when off-campus platforms don&rsquo;t deliver inside hostel wings or academic labs?</p>
-        </div>
-        <div class="pillars-grid">
-          <article class="pillar-card">
-            <span class="pillar-icon" aria-hidden="true">🍔</span>
-            <h3>Zomato for Campus Canteens</h3>
-            <p>Don&rsquo;t feel like eating mess food today? Order hot Misal Pav, Vada Pav, Paneer Rolls, Thalis, or midnight Maggi straight from Main Canteen, SITRC Café &amp; Night Canteen.</p>
-            <button type="button" class="btn-link" data-view-target="app" data-app-tab="food">Browse Food Menu &rarr;</button>
-          </article>
-          <article class="pillar-card">
-            <span class="pillar-icon" aria-hidden="true">⚡</span>
-            <h3>Blinkit for Hostel Essentials</h3>
-            <p>Need a ₹10 pen before an exam, A4 sheets for an assignment, chilled Sting, Kurkure, or ORS? Skip the 2 km walk in the sun—get it in 10–12 minutes.</p>
-            <button type="button" class="btn-link" data-view-target="app" data-app-tab="essentials">Shop 12-Min Essentials &rarr;</button>
-          </article>
-          <article class="pillar-card">
-            <span class="pillar-icon" aria-hidden="true">🖨️</span>
-            <h3>Upload &amp; Print (Pickup or Drop)</h3>
-            <p>Upload your PDF/assignment from your hostel room. The Xerox shop prints it ahead of time—pick it up with zero queue wait, or have a runner drop it at your block.</p>
-            <button type="button" class="btn-link" data-view-target="app" data-app-tab="print">Try Print Studio &rarr;</button>
-          </article>
-        </div>
-      </section>
-
-      <!-- Interactive Sandip University Campus Map -->
-      <section class="section-block campus-map-section" aria-labelledby="map-heading">
-        <div class="section-head">
-          <h2 id="map-heading">Interactive Sandip University Delivery Grid</h2>
-          <p>Tap any hostel or academic school on the Mahiravani campus map to inspect walking distance saved and Zwinkit runner ETA.</p>
-        </div>
-        <div class="map-layout">
-          <div class="map-canvas" role="group" aria-label="Sandip University Nashik Campus Map">
-            <svg viewBox="0 0 760 420" class="campus-svg" role="img" aria-label="Schematic map of Sandip University Nashik showing hostels, academic schools, and central canteen hubs">
-              <defs>
-                <pattern id="grid-dots" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <circle cx="2" cy="2" r="1.2" fill="rgba(148,163,184,0.22)" />
-                </pattern>
-              </defs>
-              <rect width="760" height="420" rx="18" fill="#0F172A" />
-              <rect width="760" height="420" rx="18" fill="url(#grid-dots)" />
-
-              <!-- Campus Roads -->
-              <path d="M 60 210 Q 320 195 700 210" stroke="#334155" stroke-width="14" fill="none" stroke-linecap="round" />
-              <path d="M 380 45 L 380 375" stroke="#334155" stroke-width="10" fill="none" stroke-linecap="round" />
-              <path d="M 160 90 L 160 330" stroke="#1E293B" stroke-width="8" fill="none" stroke-linecap="round" />
-              <path d="M 590 80 L 590 340" stroke="#1E293B" stroke-width="8" fill="none" stroke-linecap="round" />
-
-              <!-- Zwinkit Delivery Arcs -->
-              <path id="map-route-line" d="M 380 210 Q 270 120 130 90" stroke="#FF6B00" stroke-width="3.5" stroke-dasharray="7 6" fill="none" />
-
-              <!-- Central Hub Badge -->
-              <g transform="translate(380,210)">
-                <circle r="34" fill="#FF6B00" opacity="0.2" />
-                <circle r="22" fill="#FF6B00" />
-                <text y="5" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">HUB</text>
-                <text y="38" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="600">Main Canteen &amp; Xerox</text>
-              </g>
-            </svg>
-            <div id="map-pin-buttons" class="map-pins-overlay">
-              <!-- Populated dynamically by JS from campus locations -->
-            </div>
-          </div>
-
-          <aside class="map-inspector" aria-live="polite">
-            <span class="inspector-badge">Selected Drop Zone</span>
-            <h3 id="map-loc-name">Boys' Hostel Block B</h3>
-            <p id="map-loc-zone" class="inspector-zone">Hostel Zone &bull; Sandip University, Nashik</p>
-            <dl class="inspector-metrics">
-              <div>
-                <dt>Round-Trip Walk</dt>
-                <dd id="map-loc-dist">2.0 km (~25 mins)</dd>
-              </div>
-              <div>
-                <dt>Zwinkit Runner ETA</dt>
-                <dd id="map-loc-eta" class="text-mint">13 mins</dd>
-              </div>
-              <div>
-                <dt>Delivery Fee</dt>
-                <dd>₹12 (Free ₹199+)</dd>
-              </div>
-            </dl>
-            <p class="inspector-note">Active runners stationed near Main Gate Mart, Central Library Xerox Hub, and Hostel Road.</p>
-            <button type="button" id="map-order-here-btn" class="btn-primary btn-full">
-              Order to This Block &rarr;
-            </button>
-          </aside>
-        </div>
-      </section>
-
-      <!-- EE Entrepreneurship Blueprint -->
-      <section class="section-block ee-section" aria-labelledby="ee-heading">
-        <div class="section-head">
-          <h2 id="ee-heading">Essentials of Entrepreneurship (EE) — Business Blueprint</h2>
-          <p>Complete venture model designed for Sandip University&rsquo;s 10,000+ campus population.</p>
-        </div>
-
-        <div class="ee-grid">
-          <article class="ee-card">
-            <h3>1. Problem &amp; Opportunity</h3>
-            <ul>
-              <li><strong>250+ Acre Layout:</strong> Hostels sit 1.5–2.0 km from academic blocks and Main Gate stationery/canteen hubs.</li>
-              <li><strong>Phone-Call Bottleneck:</strong> Existing shops already deliver informally, but single-line calls fail during peak 1 PM &amp; 9 PM rushes.</li>
-              <li><strong>Printout Queues:</strong> Submission mornings create 30-minute crowds at the Xerox shop.</li>
-            </ul>
-          </article>
-
-          <article class="ee-card">
-            <h3>2. Revenue &amp; Unit Economics</h3>
-            <ul>
-              <li><strong>Delivery Fee:</strong> ₹12 flat per order (₹0 for orders ≥ ₹199; ₹0 for Self-Pickup printouts).</li>
-              <li><strong>Vendor Commission:</strong> 6%–10% digital convenience fee from partner canteens &amp; marts for zero-effort queue software.</li>
-              <li><strong>Student Runner Payout:</strong> ₹9 per delivery to part-time student cyclists/walkers between classes.</li>
-              <li><strong>Avg Order Value (AOV):</strong> ₹135 &rarr; Gross margin ~₹14–₹18 per order.</li>
-            </ul>
-          </article>
-
-          <article class="ee-card">
-            <h3>3. Go-To-Market at Sandip</h3>
-            <ul>
-              <li><strong>Phase 1 (Weeks 1–4):</strong> Onboard Main Canteen, Hostel Night Canteen, Quick Mart, and Library Xerox Hub.</li>
-              <li><strong>Phase 2 (Month 2):</strong> Launch <code>SANDIPFIRST</code> free-delivery promo during Mid-Sem &amp; End-Sem exams.</li>
-              <li><strong>Phase 3 (Semester 2):</strong> Expand to SITRC/SIEM blocks, campus laundry pickup, and subscription Hostel Pass (₹99/mo unlimited drops).</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-    </section>
-
-    <!-- =========================================================
-         VIEW 2: LIVE STUDENT APP (FOOD + ESSENTIALS + PRINTOUTS)
-    ========================================================== -->
-    <section id="view-app" class="view-panel" aria-label="Zwinkit Student App" hidden>
-      <!-- Sticky Campus Location & Mode Bar -->
-      <div class="app-topbar">
-        <div class="location-picker-wrap">
-          <label for="active-location-select" class="location-label">Delivering to Campus Block:</label>
-          <select id="active-location-select" name="active_location" class="location-select"></select>
-          <span id="active-eta-pill" class="eta-pill">⚡ 12 min ETA</span>
-        </div>
-
-        <div class="app-subtabs" role="tablist" aria-label="App Sections">
-          <button type="button" role="tab" aria-selected="true" class="subtab is-active" data-app-tab="catalog">All Items</button>
-          <button type="button" role="tab" aria-selected="false" class="subtab" data-app-tab="food">🍔 Food</button>
-          <button type="button" role="tab" aria-selected="false" class="subtab" data-app-tab="essentials">⚡ Snacks &amp; Pens</button>
-          <button type="button" role="tab" aria-selected="false" class="subtab" data-app-tab="print">🖨️ Print Studio</button>
-          <button type="button" role="tab" aria-selected="false" class="subtab" data-app-tab="orders">📦 Live Orders <span id="active-orders-badge" class="mini-badge">0</span></button>
-        </div>
-      </div>
-
-      <!-- CATALOG PANEL (ALL / FOOD / ESSENTIALS) -->
-      <div id="app-panel-catalog" class="app-panel">
-        <div class="catalog-controls">
-          <search class="search-wrap">
-            <form id="catalog-search-form" role="search">
-              <label for="catalog-search-input" class="visually-hidden">Search pens, snacks, cold drinks, or canteen food</label>
-              <input
-                type="search"
-                id="catalog-search-input"
-                name="q"
-                placeholder="Search Misal Pav, Blue Pen, Sting, Maggi, A4 sheets..."
-                autocorrect="off"
-                autocapitalize="none"
-                spellcheck="false"
-              >
-            </form>
-          </search>
-
-          <div class="category-chips" role="group" aria-label="Filter by category">
-            <button type="button" class="chip is-active" data-category="all">Everything</button>
-            <button type="button" class="chip" data-category="stationery">🖊️ Pens &amp; Stationery</button>
-            <button type="button" class="chip" data-category="snacks">🥨 Snacks</button>
-            <button type="button" class="chip" data-category="drinks">🥤 Cold Drinks</button>
-            <button type="button" class="chip" data-category="meals">🍱 Mess Alternatives</button>
-            <button type="button" class="chip" data-category="street-food">🍔 Canteen Fast Food</button>
-            <button type="button" class="chip" data-category="night-canteen">🌙 Night Canteen</button>
-          </div>
-        </div>
-
-        <!-- Printout Quick Banner -->
-        <div class="print-promo-banner">
-          <div>
-            <p class="banner-title">Need an urgent PDF or assignment printout?</p>
-            <p class="banner-sub">Upload your file &rarr; Shopkeeper prints it &rarr; <strong>Pick up with zero wait</strong> OR <strong>Get it delivered to your hostel</strong>.</p>
-          </div>
-          <button type="button" class="btn-primary" data-app-tab-jump="print">Open Print Studio &rarr;</button>
-        </div>
-
-        <div id="catalog-grid" class="catalog-grid" aria-live="polite">
-          <!-- Populated dynamically -->
-        </div>
-      </div>
-
-      <!-- PRINT & XEROX STUDIO PANEL -->
-      <div id="app-panel-print" class="app-panel" hidden>
-        <div class="print-studio-layout">
-          <form id="print-job-form" class="print-form-card" enctype="multipart/form-data">
-            <div class="panel-head">
-              <h2>Zwinkit Print &amp; Xerox Studio</h2>
-              <p>Partnered with <strong>Sandip Xerox &amp; Print Studio</strong> (beside Central Library). Upload once—never stand in a submission-day line again.</p>
-            </div>
-
-            <div class="form-group">
-              <label for="print-file-input">1. Upload Document (PDF, DOCX, PPTX, Image) <span aria-hidden="true">*</span></label>
-              <div id="print-dropzone" class="dropzone">
-                <input
-                  type="file"
-                  id="print-file-input"
-                  name="document"
-                  accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg,.txt"
-                >
-                <div class="dropzone-content">
-                  <span class="dropzone-icon" aria-hidden="true">📄</span>
-                  <p id="dropzone-filename">Drop your assignment PDF here or click to browse</p>
-                  <span class="hint">Auto-detects PDF page count &bull; Max 15 MB</span>
+                <div class="compare-good">
+                  <h3>✅ Zwinkit Digital Queue</h3>
+                  <p>100 students order together. Instant UPI/COD, exact block pin, live runner tracking.</p>
                 </div>
               </div>
-              <button type="button" id="use-sample-pdf-btn" class="btn-ghost btn-sm">
-                Use Sample File (EE_Project_Report.pdf — 14 pages)
-              </button>
+              <a href="./app.html" class="btn-primary btn-full">Open Student App &rarr;</a>
             </div>
-
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="print-pages">Number of Pages</label>
-                <input type="number" id="print-pages" name="pages" min="1" max="500" value="10" required>
-              </div>
-              <div class="form-group">
-                <label for="print-copies">Copies</label>
-                <input type="number" id="print-copies" name="copies" min="1" max="50" value="1" required>
-              </div>
-            </div>
-
-            <fieldset class="fieldset-group">
-              <legend>2. Print Quality &amp; Binding</legend>
-              <div class="radio-grid">
-                <label class="choice-card" for="color-bw">
-                  <input type="radio" id="color-bw" name="colorMode" value="bw" checked>
-                  <span><strong>Black &amp; White</strong> (₹2 / page)</span>
-                </label>
-                <label class="choice-card" for="color-full">
-                  <input type="radio" id="color-full" name="colorMode" value="color">
-                  <span><strong>Full Color</strong> (₹8 / page)</span>
-                </label>
-                <label class="choice-card" for="sides-single">
-                  <input type="radio" id="sides-single" name="sides" value="single" checked>
-                  <span><strong>Single-Sided</strong></span>
-                </label>
-                <label class="choice-card" for="sides-double">
-                  <input type="radio" id="sides-double" name="sides" value="double">
-                  <span><strong>Double-Sided</strong> (-₹0.50/p)</span>
-                </label>
-              </div>
-              <label class="checkbox-inline" for="print-binding">
-                <input type="checkbox" id="print-binding" name="binding">
-                <span>Add Spiral Binding (+₹15 per copy)</span>
-              </label>
-            </fieldset>
-
-            <fieldset class="fieldset-group">
-              <legend>3. How Do You Want to Collect It?</legend>
-              <div class="radio-grid">
-                <label class="choice-card" for="fulfill-pickup">
-                  <input type="radio" id="fulfill-pickup" name="fulfillment" value="pickup" checked>
-                  <span><strong>Self-Pickup at Xerox Hub</strong> (Ready in 10 mins &bull; ₹0 fee)</span>
-                </label>
-                <label class="choice-card" for="fulfill-delivery">
-                  <input type="radio" id="fulfill-delivery" name="fulfillment" value="delivery">
-                  <span><strong>Deliver to Hostel / Block</strong> (Runner drop &bull; +₹12)</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <div id="print-delivery-fields" class="form-row-2" hidden>
-              <div class="form-group">
-                <label for="print-location">Campus Drop Block</label>
-                <select id="print-location" name="locationId"></select>
-              </div>
-              <div class="form-group">
-                <label for="print-room">Room / Lab / Landmark</label>
-                <input type="text" id="print-room" name="roomNote" placeholder="e.g. Boys Hostel B - Room 204">
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="print-student-name">Your Name <span aria-hidden="true">*</span></label>
-                <input type="text" id="print-student-name" name="studentName" autocomplete="name" required placeholder="e.g. Rohan Patil">
-              </div>
-              <div class="form-group">
-                <label for="print-student-phone">WhatsApp / Phone <span aria-hidden="true">*</span></label>
-                <input type="tel" id="print-student-phone" name="studentPhone" autocomplete="tel" inputmode="numeric" required placeholder="10-digit mobile">
-              </div>
-            </div>
-
-            <button type="submit" id="submit-print-btn" class="btn-primary btn-lg btn-full">
-              Send to Xerox Queue &bull; Pay <span id="print-btn-total">₹20</span>
-            </button>
-          </form>
-
-          <aside class="print-summary-card">
-            <h3>Live Print Estimate</h3>
-            <dl class="bill-list">
-              <div><dt>Document</dt><dd id="summary-file">Sample or uploaded file</dd></div>
-              <div><dt>Pages &times; Copies</dt><dd id="summary-pages">10 &times; 1</dd></div>
-              <div><dt>Mode</dt><dd id="summary-mode">B&amp;W, Single-sided</dd></div>
-              <div><dt>Binding</dt><dd id="summary-binding">None</dd></div>
-              <div><dt>Print Subtotal</dt><dd id="summary-subtotal">₹20</dd></div>
-              <div><dt>Collection / Delivery</dt><dd id="summary-delivery">₹0 (Self-Pickup)</dd></div>
-              <div class="bill-total"><dt>Total Payable</dt><dd id="summary-total">₹20</dd></div>
-            </dl>
-            <div class="print-assurance">
-              <h4>Zero Counter Crowd Guarantee</h4>
-              <p>You get an instant token (e.g. <code>ZWK-1046</code>) and a notification the moment the shopkeeper finishes printing.</p>
-            </div>
-          </aside>
-        </div>
-      </div>
-
-      <!-- LIVE ORDERS TRACKER PANEL -->
-      <div id="app-panel-orders" class="app-panel" hidden>
-        <div class="panel-head-row">
-          <div>
-            <h2>Your Campus Live Orders</h2>
-            <p>Real-time status synced directly with Sandip University canteens, marts, and Xerox hub.</p>
           </div>
-          <button type="button" id="refresh-orders-btn" class="btn-outline btn-sm">Refresh Status</button>
-        </div>
-        <div id="student-orders-list" class="orders-list" aria-live="polite">
-          <!-- Populated dynamically -->
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         VIEW 3: SHOPKEEPER & RUNNER VENDOR PORTAL
-    ========================================================== -->
-    <section id="view-vendor" class="view-panel" aria-label="Zwinkit Shopkeeper Portal" hidden>
-      <div class="vendor-header">
-        <div>
-          <p class="eyebrow">Two-Sided Marketplace Demo</p>
-          <h2>Sandip Partner Shopkeeper &amp; Runner Console</h2>
-          <p>See how canteen owners &amp; Xerox operators handle concurrent student demand with <strong>zero busy phone calls</strong>.</p>
+    <!-- Dedicated Separate Apps Entry Section -->
+    <section class="section-block" aria-labelledby="portals-heading">
+      <div class="section-head">
+        <h2 id="portals-heading">Two Separate Apps. Built for Both Sides of Campus.</h2>
+        <p>Students get a fast food, quick-commerce &amp; printout app; campus shopkeepers get a clean, zero-busy-line order console.</p>
+      </div>
+      <div class="apps-split-grid">
+        <article class="app-portal-card glass-panel">
+          <span class="pillar-icon" aria-hidden="true">🎒</span>
+          <h3>Zwinkit Student App</h3>
+          <p>Order canteen meals, hostel snacks, cold drinks, pens &amp; lab records, or upload PDFs for zero-queue pickup or doorstep delivery.</p>
+          <a href="./app.html" class="btn-primary">Open Student App &rarr;</a>
+        </article>
+        <article class="app-portal-card glass-panel">
+          <span class="pillar-icon" aria-hidden="true">🏪</span>
+          <h3>Zwinkit Shopkeeper &amp; Runner App</h3>
+          <p>Dedicated partner terminal for Sandip Main Canteen, Quick Mart, Night Canteen &amp; Xerox Studio to accept simultaneous orders and dispatch runners.</p>
+          <a href="./shopkeeper.html" class="btn-secondary">Open Shopkeeper App &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Three Core Pillars -->
+    <section class="section-block" aria-labelledby="pillars-heading">
+      <div class="section-head">
+        <h2 id="pillars-heading">One Campus Ecosystem. Three Daily Frustrations Solved.</h2>
+        <p>Off-campus platforms don&rsquo;t deliver inside hostel wings or academic labs. Zwinkit is purpose-built for Sandip University.</p>
+      </div>
+      <div class="pillars-grid">
+        <article class="pillar-card glass-panel">
+          <span class="pillar-icon" aria-hidden="true">🍔</span>
+          <h3>Zomato for Campus Canteens</h3>
+          <p>Skipping mess food today? Order hot Misal Pav, Vada Pav, Paneer Rolls, Thalis, or midnight Maggi straight from Main Canteen, SITRC Café &amp; Night Canteen.</p>
+          <a href="./app.html#food" class="btn-link">Browse Food Menu &rarr;</a>
+        </article>
+        <article class="pillar-card glass-panel">
+          <span class="pillar-icon" aria-hidden="true">⚡</span>
+          <h3>Blinkit for Hostel Essentials</h3>
+          <p>Need a ₹10 pen before an exam, A4 sheets for an assignment, chilled Sting, Kurkure, or ORS? Skip the 2 km walk in the sun—get it in 10–12 minutes.</p>
+          <a href="./app.html#essentials" class="btn-link">Shop 12-Min Essentials &rarr;</a>
+        </article>
+        <article class="pillar-card glass-panel">
+          <span class="pillar-icon" aria-hidden="true">🖨️</span>
+          <h3>Upload &amp; Print (Pickup or Drop)</h3>
+          <p>Upload your PDF/assignment from your hostel room. The Xerox shop prints it ahead of time—pick it up with zero queue wait, or have a runner drop it at your block.</p>
+          <a href="./app.html#print" class="btn-link">Open Print Studio &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Sandip University Campus Map -->
+    <section class="section-block" aria-labelledby="map-heading">
+      <div class="section-head">
+        <h2 id="map-heading">Interactive Sandip University Delivery Grid</h2>
+        <p>Tap any hostel or academic school on the Mahiravani campus map to inspect walking distance saved and Zwinkit runner ETA.</p>
+      </div>
+      <div class="map-layout">
+        <div class="map-canvas" role="group" aria-label="Sandip University Nashik Campus Map">
+          <svg viewBox="0 0 760 420" class="campus-svg" role="img" aria-label="Schematic map of Sandip University Nashik showing hostels, academic schools, and central canteen hubs">
+            <defs>
+              <pattern id="grid-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1.2" fill="rgba(148,163,184,0.22)" />
+              </pattern>
+            </defs>
+            <rect width="760" height="420" rx="18" fill="#0F172A" />
+            <rect width="760" height="420" rx="18" fill="url(#grid-dots)" />
+
+            <path d="M 60 210 Q 320 195 700 210" stroke="#334155" stroke-width="14" fill="none" stroke-linecap="round" />
+            <path d="M 380 45 L 380 375" stroke="#334155" stroke-width="10" fill="none" stroke-linecap="round" />
+            <path d="M 160 90 L 160 330" stroke="#1E293B" stroke-width="8" fill="none" stroke-linecap="round" />
+            <path d="M 590 80 L 590 340" stroke="#1E293B" stroke-width="8" fill="none" stroke-linecap="round" />
+
+            <path id="map-route-line" d="M 380 210 Q 270 120 130 90" stroke="#FF6B00" stroke-width="3.5" stroke-dasharray="7 6" fill="none" />
+
+            <g transform="translate(380,210)">
+              <circle r="34" fill="#FF6B00" opacity="0.22" />
+              <circle r="22" fill="#FF6B00" />
+              <text y="5" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">HUB</text>
+              <text y="38" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="600">Main Canteen &amp; Xerox</text>
+            </g>
+          </svg>
+          <div id="map-pin-buttons" class="map-pins-overlay"></div>
         </div>
-        <button type="button" id="simulate-rush-btn" class="btn-primary btn-lg">
-          ⚡ Simulate 5 Simultaneous Rush Orders
-        </button>
+
+        <aside class="map-inspector glass-panel" aria-live="polite">
+          <span class="inspector-badge">Selected Drop Zone</span>
+          <h3 id="map-loc-name">Boys' Hostel Block B</h3>
+          <p id="map-loc-zone" class="inspector-zone">Hostel Zone &bull; Sandip University, Nashik</p>
+          <dl class="inspector-metrics">
+            <div><dt>Round-Trip Walk</dt><dd id="map-loc-dist">2.0 km (~25 mins)</dd></div>
+            <div><dt>Zwinkit Runner ETA</dt><dd id="map-loc-eta" class="text-mint">13 mins</dd></div>
+            <div><dt>Delivery Fee</dt><dd>₹12 (Free ₹199+)</dd></div>
+          </dl>
+          <p class="inspector-note">Active runners stationed near Main Gate Mart, Central Library Xerox Hub, and Hostel Road.</p>
+          <a id="map-order-here-link" href="./app.html?loc=boys-hostel-b" class="btn-primary btn-full">
+            Order to This Block in Student App &rarr;
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- EE Entrepreneurship Blueprint -->
+    <section class="section-block" aria-labelledby="ee-heading">
+      <div class="section-head">
+        <h2 id="ee-heading">Essentials of Entrepreneurship (EE) — Business Blueprint</h2>
+        <p>Complete venture model designed for Sandip University&rsquo;s 10,000+ campus population.</p>
       </div>
 
-      <dl class="vendor-kpis" id="vendor-kpis">
-        <div class="kpi-card">
-          <dt>Total Orders</dt>
-          <dd id="kpi-total-orders">0</dd>
-        </div>
-        <div class="kpi-card">
-          <dt>Active Queue</dt>
-          <dd id="kpi-active-orders">0</dd>
-        </div>
-        <div class="kpi-card">
-          <dt>Busy Calls Eliminated</dt>
-          <dd id="kpi-calls-saved">0</dd>
-        </div>
-        <div class="kpi-card">
-          <dt>Campus Walk Saved</dt>
-          <dd id="kpi-km-saved">0 km</dd>
-        </div>
-        <div class="kpi-card">
-          <dt>GMV Volume</dt>
-          <dd id="kpi-gmv">₹0</dd>
-        </div>
-      </dl>
+      <div class="ee-grid">
+        <article class="ee-card glass-panel">
+          <h3>1. Problem &amp; Opportunity</h3>
+          <ul>
+            <li><strong>250+ Acre Layout:</strong> Hostels sit 1.5–2.0 km from academic blocks and Main Gate stationery/canteen hubs.</li>
+            <li><strong>Phone-Call Bottleneck:</strong> Existing shops already deliver informally, but single-line calls fail during peak 1 PM &amp; 9 PM rushes.</li>
+            <li><strong>Printout Queues:</strong> Submission mornings create 30-minute crowds at the Xerox shop.</li>
+          </ul>
+        </article>
 
-      <div class="vendor-filter-row">
-        <div class="category-chips" role="group" aria-label="Filter vendor queue">
-          <button type="button" class="chip is-active" data-vendor-filter="all">All Tickets</button>
-          <button type="button" class="chip" data-vendor-filter="food">🍔 Food</button>
-          <button type="button" class="chip" data-vendor-filter="essentials">⚡ Essentials</button>
-          <button type="button" class="chip" data-vendor-filter="print">🖨️ Printouts</button>
-          <button type="button" class="chip" data-vendor-filter="mixed">🔀 Mixed Carts</button>
-        </div>
-      </div>
+        <article class="ee-card glass-panel">
+          <h3>2. Revenue &amp; Unit Economics</h3>
+          <ul>
+            <li><strong>Delivery Fee:</strong> ₹12 flat per order (₹0 for orders ≥ ₹199; ₹0 for Self-Pickup printouts).</li>
+            <li><strong>Vendor Commission:</strong> 6%–10% digital convenience fee from partner canteens &amp; marts for zero-effort queue software.</li>
+            <li><strong>Student Runner Payout:</strong> ₹9 per delivery to part-time student cyclists/walkers between classes.</li>
+            <li><strong>Avg Order Value (AOV):</strong> ₹135 &rarr; Gross margin ~₹14–₹18 per order.</li>
+          </ul>
+        </article>
 
-      <div id="vendor-orders-grid" class="vendor-orders-grid" aria-live="polite">
-        <!-- Populated dynamically -->
+        <article class="ee-card glass-panel">
+          <h3>3. Go-To-Market at Sandip</h3>
+          <ul>
+            <li><strong>Phase 1 (Weeks 1–4):</strong> Onboard Main Canteen, Hostel Night Canteen, Quick Mart, and Library Xerox Hub.</li>
+            <li><strong>Phase 2 (Month 2):</strong> Launch <code>SANDIPFIRST</code> free-delivery promo during Mid-Sem &amp; End-Sem exams.</li>
+            <li><strong>Phase 3 (Semester 2):</strong> Expand to SITRC/SIEM blocks and launch a Hostel Pass (₹99/mo unlimited drops).</li>
+          </ul>
+        </article>
       </div>
     </section>
   </main>
 
-  <!-- Mobile App Bottom Navigation Bar -->
-  <nav class="mobile-bottom-nav" aria-label="Mobile App Navigation">
-    <button type="button" class="mobile-nav-btn is-active" data-view-target="website">
-      <span aria-hidden="true">🏫</span><span>Pitch</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-view-target="app" data-app-tab="catalog">
-      <span aria-hidden="true">⚡</span><span>Order</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-view-target="app" data-app-tab="print">
-      <span aria-hidden="true">🖨️</span><span>Print</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-view-target="app" data-app-tab="orders">
-      <span aria-hidden="true">📦</span><span>Track</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-view-target="vendor">
-      <span aria-hidden="true">🏪</span><span>Vendor</span>
-    </button>
-  </nav>
-
-  <!-- Sticky Floating Cart Bar (App View) -->
-  <div id="floating-cart-bar" class="floating-cart-bar" hidden>
-    <div class="floating-cart-info">
-      <strong id="float-cart-items">0 items</strong>
-      <span id="float-cart-total">₹0</span>
-    </div>
-    <button type="button" id="float-open-cart-btn" class="btn-primary">View Cart &amp; Checkout &rarr;</button>
-  </div>
-
-  <!-- =========================================================
-       NATIVE MODAL DIALOG 1: UNIFIED CART & CHECKOUT
-  ========================================================== -->
-  <dialog id="cart-dialog" closedby="any" aria-labelledby="cart-dialog-title">
-    <div class="dialog-shell">
-      <div class="dialog-header">
-        <h1 id="cart-dialog-title">Your Zwinkit Campus Cart</h1>
-        <button type="button" id="close-cart-dialog" class="icon-close" aria-label="Close cart">&times;</button>
-      </div>
-
-      <div id="cart-empty-state" class="cart-empty" hidden>
-        <p>Your campus bag is empty.</p>
-        <p class="hint">Add pens, snacks, cold drinks, or canteen meals—all delivered in one drop!</p>
-      </div>
-
-      <div id="cart-filled-state">
-        <ul id="cart-items-list" class="cart-items-list"></ul>
-
-        <form id="checkout-form" class="checkout-form" novalidate>
-          <div class="promo-row">
-            <label for="promo-code-input">Campus Promo Code</label>
-            <div class="promo-input-group">
-              <input type="text" id="promo-code-input" name="promoCode" placeholder="Try SANDIPFIRST" autocorrect="off" autocapitalize="characters">
-              <button type="button" id="apply-promo-btn" class="btn-outline btn-sm">Apply</button>
-            </div>
-            <p id="promo-feedback" class="hint" aria-live="polite"></p>
-          </div>
-
-          <dl class="bill-list">
-            <div><dt>Items Subtotal</dt><dd id="bill-subtotal">₹0</dd></div>
-            <div><dt>Campus Delivery Fee</dt><dd id="bill-delivery">₹12</dd></div>
-            <div id="bill-discount-row" hidden><dt>Promo Discount</dt><dd id="bill-discount" class="text-mint">-₹0</dd></div>
-            <div class="bill-total"><dt>Total Payable</dt><dd id="bill-total">₹0</dd></div>
-          </dl>
-
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="checkout-name">Student Name <span aria-hidden="true">*</span></label>
-              <input type="text" id="checkout-name" name="studentName" autocomplete="name" required placeholder="Your full name">
-            </div>
-            <div class="form-group">
-              <label for="checkout-phone">Phone / WhatsApp <span aria-hidden="true">*</span></label>
-              <input type="tel" id="checkout-phone" name="studentPhone" autocomplete="tel" inputmode="numeric" required pattern="[0-9]{10}" placeholder="10-digit number">
-            </div>
-          </div>
-
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="checkout-location">Drop Block <span aria-hidden="true">*</span></label>
-              <select id="checkout-location" name="locationId" required></select>
-            </div>
-            <div class="form-group">
-              <label for="checkout-room">Room / Lab / Gate Note <span aria-hidden="true">*</span></label>
-              <input type="text" id="checkout-room" name="roomNote" required placeholder="e.g. Hostel B Room 304">
-            </div>
-          </div>
-
-          <fieldset class="fieldset-group">
-            <legend>Payment Method</legend>
-            <div class="radio-grid radio-3">
-              <label class="choice-card" for="pay-upi">
-                <input type="radio" id="pay-upi" name="paymentMethod" value="UPI" checked>
-                <span>UPI / GPay</span>
-              </label>
-              <label class="choice-card" for="pay-cod">
-                <input type="radio" id="pay-cod" name="paymentMethod" value="Cash on Delivery">
-                <span>Cash on Delivery</span>
-              </label>
-              <label class="choice-card" for="pay-wallet">
-                <input type="radio" id="pay-wallet" name="paymentMethod" value="Hostel Wallet">
-                <span>Hostel Pass</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <p id="checkout-error" class="form-error" role="alert" hidden></p>
-
-          <button type="submit" id="place-order-btn" class="btn-primary btn-lg btn-full">
-            Place Campus Order &bull; <span id="checkout-btn-total">₹0</span>
-          </button>
-        </form>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- =========================================================
-       NATIVE MODAL DIALOG 2: ORDER CONFIRMATION RECEIPT
-  ========================================================== -->
-  <dialog id="receipt-dialog" closedby="any" aria-labelledby="receipt-dialog-title">
-    <div class="dialog-shell receipt-shell">
-      <div class="receipt-badge" aria-hidden="true">✅</div>
-      <h1 id="receipt-dialog-title">Order Confirmed!</h1>
-      <p id="receipt-subtitle" class="receipt-sub">Zero phone-call wait. Sent straight to the vendor queue.</p>
-      <dl class="bill-list">
-        <div><dt>Order ID</dt><dd id="receipt-id" class="mono-id">ZWK-1045</dd></div>
-        <div><dt>Drop / Pickup</dt><dd id="receipt-location">Boys' Hostel Block B</dd></div>
-        <div><dt>Assigned Runner</dt><dd id="receipt-runner">Aarav Kulkarni</dd></div>
-        <div><dt>Estimated Time</dt><dd id="receipt-eta" class="text-mint">12 mins</dd></div>
-        <div class="bill-total"><dt>Amount</dt><dd id="receipt-total">₹120</dd></div>
-      </dl>
-      <div class="dialog-actions">
-        <button type="button" id="receipt-track-btn" class="btn-primary btn-full">Track Live Status</button>
-        <button type="button" id="receipt-close-btn" class="btn-outline btn-full">Continue Browsing</button>
-      </div>
-    </div>
-  </dialog>
-
   <footer class="site-footer">
     <div class="footer-inner">
-      <p><strong>Zwinkit</strong> &mdash; Essentials of Entrepreneurship (EE) Venture Prototype for <strong>Sandip University, Nashik</strong> (Mahiravani, Trimbak Road).</p>
-      <p class="footer-note">Built as a working full-stack campus food, quick-commerce &amp; printout platform.</p>
+      <p><strong>Zwinkit</strong> &mdash; Essentials of Entrepreneurship (EE) Venture for <strong>Sandip University, Nashik</strong> (Mahiravani).</p>
+      <div class="footer-links">
+        <a href="./app.html">Student App</a>
+        <a href="./shopkeeper.html">Shopkeeper Portal</a>
+      </div>
     </div>
   </footer>
 
-  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="./js/landing.js"></script>
 </body>
 </html>

@@ -1,15 +1,16 @@
 {
-  "name": "Zwinkit — Sandip University Campus Delivery",
+  "name": "Zwinkit Student — Sandip University Campus App",
   "short_name": "Zwinkit",
   "description": "Blinkit + Zomato + Print-on-Demand for Sandip University, Nashik (Mahiravani Campus).",
-  "start_url": "/#app",
+  "start_url": "./app.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0F172A",
+  "background_color": "#070B14",
   "theme_color": "#FF6B00",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/assets/icon.svg",
+      "src": "./assets/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

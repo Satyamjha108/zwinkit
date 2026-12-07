@@ -1,11 +1,16 @@
-const CACHE_NAME = 'zwinkit-v1';
+const CACHE_NAME = 'zwinkit-v2';
 const SHELL_ASSETS = [
-  '/',
-  '/index.html',
-  '/css/styles.css',
-  '/js/app.js',
-  '/assets/icon.svg',
-  '/manifest.webmanifest'
+  './',
+  './index.html',
+  './app.html',
+  './shopkeeper.html',
+  './css/styles.css',
+  './js/store.js',
+  './js/landing.js',
+  './js/student.js',
+  './js/shopkeeper.js',
+  './assets/icon.svg',
+  './manifest.webmanifest'
 ];
 
 self.addEventListener('install', (event) => {

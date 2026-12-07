@@ -648,6 +648,14 @@ app.get('/api/uploads/:filename', (req, res) => {
   res.download(fullPath);
 });
 
+app.get('/app', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'app.html'));
+});
+
+app.get('/shopkeeper', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'shopkeeper.html'));
+});
+
 app.get('/health', (_req, res) => {
   res.json({ ok: true, service: 'zwinkit-campus' });
 });

@@ -1,32 +1,25 @@
+import {
+  getCatalog,
+  getOrders,
+  createOrder,
+  createPrintOrder,
+  onOrdersSynced,
+  initThemeToggle,
+  escapeHtml
+} from './store.js';
+
 const state = {
-  view: 'website',
   appTab: 'catalog',
-  vendorFilter: 'all',
   category: 'all',
   searchQuery: '',
   selectedLocationId: 'boys-hostel-b',
-  mapLocationId: 'boys-hostel-b',
-  catalog: { locations: [], vendors: [], items: [], printPricing: {} },
+  catalog: { locations: [], vendors: [], items: [] },
   orders: [],
   metrics: {},
   cart: loadCart(),
   promoApplied: false,
   sampleFileName: '',
   deferredInstallPrompt: null
-};
-
-const MAP_PIN_COORDS = {
-  'boys-hostel-a': { x: 16, y: 20, svgX: 122, svgY: 84, short: "Boys' A" },
-  'boys-hostel-b': { x: 18, y: 74, svgX: 137, svgY: 310, short: "Boys' B" },
-  'girls-hostel': { x: 82, y: 22, svgX: 623, svgY: 92, short: "Girls' Hostel" },
-  'soet': { x: 35, y: 26, svgX: 266, svgY: 109, short: 'SOET' },
-  'socse': { x: 64, y: 26, svgX: 486, svgY: 109, short: 'SOCSE' },
-  'sitrc': { x: 76, y: 55, svgX: 578, svgY: 231, short: 'SITRC' },
-  'siem': { x: 83, y: 79, svgX: 631, svgY: 332, short: 'SIEM' },
-  'sops': { x: 62, y: 76, svgX: 471, svgY: 319, short: 'SOPS' },
-  'sol': { x: 32, y: 76, svgX: 243, svgY: 319, short: 'SOL' },
-  'central-library': { x: 49, y: 22, svgX: 372, svgY: 92, short: 'Library' },
-  'sports-ground': { x: 13, y: 48, svgX: 99, svgY: 202, short: 'Sports' }
 };
 
 function loadCart() {
@@ -46,18 +39,6 @@ function announce(message) {
   if (el) el.textContent = message;
 }
 
-function escapeHtml(str) {
-  return String(str)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-}
-
-// =========================================================
-// PROGRESSIVE ENHANCEMENT: <dialog closedby="any"> FALLBACK
-// =========================================================
 function installDialogClosedByFallback() {
   if ('closedBy' in HTMLDialogElement.prototype) return;
   const outside = (e, dialog) => {
@@ -75,96 +56,62 @@ function installDialogClosedByFallback() {
   }
 }
 
-// =========================================================
-// INITIALIZATION & DATA FETCHING
-// =========================================================
 async function init() {
   installDialogClosedByFallback();
-  bindGlobalEvents();
+  initThemeToggle(document.getElementById('theme-toggle-btn'));
   registerPWA();
+  bindEvents();
 
-  await Promise.all([fetchCatalog(), fetchOrders()]);
+  const params = new URLSearchParams(window.location.search);
+  const locParam = params.get('loc');
+
+  state.catalog = await getCatalog();
+  if (locParam && state.catalog.locations.some((l) => l.id === locParam)) {
+    state.selectedLocationId = locParam;
+  }
+
+  await refreshOrders();
   renderLocationSelects();
-  renderCampusMapPins();
-  selectMapLocation(state.mapLocationId);
-  renderCatalog();
   updatePrintSummary();
   updateCartUI();
-  renderStudentOrders();
-  renderVendorOrders();
 
-  if (window.location.hash === '#app') {
-    switchView('app');
-  } else if (window.location.hash === '#vendor') {
-    switchView('vendor');
+  const hash = window.location.hash.replace('#', '');
+  if (['food', 'essentials', 'print', 'orders', 'catalog'].includes(hash)) {
+    switchAppTab(hash);
+  } else {
+    switchAppTab('catalog');
   }
 
-  setInterval(() => {
-    if (state.view === 'vendor' || (state.view === 'app' && state.appTab === 'orders')) {
-      fetchOrders().then(() => {
-        renderStudentOrders();
-        renderVendorOrders();
-      });
+  onOrdersSynced(async () => {
+    await refreshOrders();
+    renderStudentOrders();
+  });
+
+  setInterval(async () => {
+    if (state.appTab === 'orders') {
+      await refreshOrders();
+      renderStudentOrders();
     }
-  }, 8000);
+  }, 6000);
 }
 
-async function fetchCatalog() {
-  const res = await fetch('/api/catalog');
-  state.catalog = await res.json();
-}
-
-async function fetchOrders() {
-  const res = await fetch('/api/orders');
-  const data = await res.json();
+async function refreshOrders() {
+  const data = await getOrders();
   state.orders = data.orders || [];
   state.metrics = data.metrics || {};
-
-  const activeBadge = document.getElementById('active-orders-badge');
-  if (activeBadge) activeBadge.textContent = String(state.metrics.activeOrders || 0);
-}
-
-// =========================================================
-// VIEW & TAB NAVIGATION
-// =========================================================
-function switchView(viewName, optionalAppTab) {
-  state.view = viewName;
-
-  document.querySelectorAll('.view-panel').forEach((panel) => {
-    panel.hidden = panel.id !== `view-${viewName}`;
-  });
-
-  document.querySelectorAll('.nav-pill').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.dataset.viewTarget === viewName);
-  });
-
-  document.querySelectorAll('.mobile-nav-btn').forEach((btn) => {
-    const matchesView = btn.dataset.viewTarget === viewName;
-    const matchesTab = !btn.dataset.appTab || btn.dataset.appTab === (optionalAppTab || state.appTab);
-    btn.classList.toggle('is-active', matchesView && (viewName !== 'app' || matchesTab));
-  });
-
-  if (viewName === 'app') {
-    switchAppTab(optionalAppTab || state.appTab);
-    document.title = 'Student App | Zwinkit — Sandip University, Nashik';
-  } else if (viewName === 'vendor') {
-    fetchOrders().then(renderVendorOrders);
-    document.title = 'Shopkeeper Portal | Zwinkit — Sandip University, Nashik';
-  } else {
-    document.title = 'Zwinkit | Sandip University Nashik Campus Delivery & Print App';
-  }
-
-  updateCartUI();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const badge = document.getElementById('active-orders-badge');
+  if (badge) badge.textContent = String(state.metrics.activeOrders || 0);
 }
 
 function switchAppTab(tabName) {
   state.appTab = tabName;
 
-  document.querySelectorAll('.subtab').forEach((btn) => {
+  document.querySelectorAll('[data-app-tab]').forEach((btn) => {
     const active = btn.dataset.appTab === tabName;
     btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-selected', String(active));
+    if (btn.getAttribute('role') === 'tab') {
+      btn.setAttribute('aria-selected', String(active));
+    }
   });
 
   const showCatalog = tabName === 'catalog' || tabName === 'food' || tabName === 'essentials';
@@ -181,92 +128,36 @@ function switchAppTab(tabName) {
   } else if (tabName === 'catalog') {
     renderCatalog('all');
   } else if (tabName === 'orders') {
-    fetchOrders().then(renderStudentOrders);
+    refreshOrders().then(renderStudentOrders);
   }
+
   updateCartUI();
 }
 
-// =========================================================
-// CAMPUS LOCATIONS & INTERACTIVE SVG MAP
-// =========================================================
 function renderLocationSelects() {
   const selects = [
     document.getElementById('active-location-select'),
     document.getElementById('checkout-location'),
     document.getElementById('print-location')
   ];
-
   const optionsHtml = state.catalog.locations
     .map(
       (loc) =>
         `<option value="${escapeHtml(loc.id)}">${escapeHtml(loc.name)} (${loc.zwinkitEtaMins} min ETA)</option>`
     )
     .join('');
-
   selects.forEach((sel) => {
     if (!sel) return;
     sel.innerHTML = optionsHtml;
     sel.value = state.selectedLocationId;
   });
-  syncSelectedLocationEta();
-}
-
-function syncSelectedLocationEta() {
-  const loc = state.catalog.locations.find((l) => l.id === state.selectedLocationId);
+  const activeLoc = state.catalog.locations.find((l) => l.id === state.selectedLocationId);
   const pill = document.getElementById('active-eta-pill');
-  if (loc && pill) {
-    pill.textContent = `⚡ ${loc.zwinkitEtaMins} min ETA • Saves ${loc.distanceKm} km walk`;
+  if (activeLoc && pill) {
+    pill.textContent = `⚡ ${activeLoc.zwinkitEtaMins} min ETA • Saves ${activeLoc.distanceKm} km walk`;
   }
 }
 
-function renderCampusMapPins() {
-  const container = document.getElementById('map-pin-buttons');
-  if (!container) return;
-
-  container.innerHTML = state.catalog.locations
-    .map((loc) => {
-      const coords = MAP_PIN_COORDS[loc.id];
-      if (!coords) return '';
-      return `
-        <button
-          type="button"
-          class="map-pin-btn ${loc.id === state.mapLocationId ? 'is-selected' : ''}"
-          style="left: ${coords.x}%; top: ${coords.y}%;"
-          data-map-loc="${escapeHtml(loc.id)}"
-        >
-          ${escapeHtml(coords.short)}
-        </button>
-      `;
-    })
-    .join('');
-}
-
-function selectMapLocation(locId) {
-  const loc = state.catalog.locations.find((l) => l.id === locId);
-  if (!loc) return;
-  state.mapLocationId = locId;
-
-  document.querySelectorAll('.map-pin-btn').forEach((btn) => {
-    btn.classList.toggle('is-selected', btn.dataset.mapLoc === locId);
-  });
-
-  const coords = MAP_PIN_COORDS[locId];
-  const routeLine = document.getElementById('map-route-line');
-  if (coords && routeLine) {
-    const midX = Math.round((380 + coords.svgX) / 2);
-    const midY = Math.round((210 + coords.svgY) / 2) - 35;
-    routeLine.setAttribute('d', `M 380 210 Q ${midX} ${midY} ${coords.svgX} ${coords.svgY}`);
-  }
-
-  document.getElementById('map-loc-name').textContent = loc.name;
-  document.getElementById('map-loc-zone').textContent = `${loc.zone} • Sandip University, Nashik`;
-  document.getElementById('map-loc-dist').textContent = `${loc.distanceKm} km (~${loc.walkMins} mins)`;
-  document.getElementById('map-loc-eta').textContent = `${loc.zwinkitEtaMins} mins`;
-}
-
-// =========================================================
-// CATALOG & CART
-// =========================================================
 function getVendorName(vendorId) {
   return state.catalog.vendors.find((v) => v.id === vendorId)?.name || 'Campus Partner';
 }
@@ -294,12 +185,7 @@ function renderCatalog(verticalOverride) {
   });
 
   if (filtered.length === 0) {
-    grid.innerHTML = `
-      <div class="order-card">
-        <h3>No matching campus items</h3>
-        <p class="order-meta-line">Try clearing your search or switching category pills.</p>
-      </div>
-    `;
+    grid.innerHTML = `<div class="order-card glass-panel"><h3>No matching campus items</h3><p class="order-meta-line">Try clearing your search or switching category pills.</p></div>`;
     return;
   }
 
@@ -309,17 +195,15 @@ function renderCatalog(verticalOverride) {
       const vendor = getVendorName(item.vendorId);
       const actionHtml =
         qty > 0
-          ? `
-            <div class="qty-stepper" aria-label="Quantity for ${escapeHtml(item.name)}">
-              <button type="button" class="qty-btn" data-qty-delta="-1" data-item-id="${escapeHtml(item.id)}" aria-label="Decrease quantity of ${escapeHtml(item.name)}">−</button>
-              <span class="qty-val">${qty}</span>
-              <button type="button" class="qty-btn" data-qty-delta="1" data-item-id="${escapeHtml(item.id)}" aria-label="Increase quantity of ${escapeHtml(item.name)}">+</button>
-            </div>
-          `
+          ? `<div class="qty-stepper" aria-label="Quantity for ${escapeHtml(item.name)}">
+               <button type="button" class="qty-btn" data-qty-delta="-1" data-item-id="${escapeHtml(item.id)}" aria-label="Decrease quantity of ${escapeHtml(item.name)}">−</button>
+               <span class="qty-val">${qty}</span>
+               <button type="button" class="qty-btn" data-qty-delta="1" data-item-id="${escapeHtml(item.id)}" aria-label="Increase quantity of ${escapeHtml(item.name)}">+</button>
+             </div>`
           : `<button type="button" class="btn-outline btn-sm" data-qty-delta="1" data-item-id="${escapeHtml(item.id)}">Add +</button>`;
 
       return `
-        <article class="product-card-wrap">
+        <article class="product-card-wrap glass-panel">
           <div class="product-top">
             <span class="product-emoji" aria-hidden="true">${item.emoji}</span>
             <span class="product-tag">${escapeHtml(item.tag)}</span>
@@ -381,23 +265,18 @@ function computeCartTotals() {
 
 function updateCartUI() {
   const { count, subtotal, deliveryFee, discount, total, lineItems } = computeCartTotals();
-
   document.getElementById('header-cart-count').textContent = String(count);
   document.getElementById('header-cart-total').textContent = `₹${total}`;
 
   const floatBar = document.getElementById('floating-cart-bar');
-  const showFloat = count > 0 && state.view === 'app' && state.appTab !== 'print';
-  floatBar.hidden = !showFloat;
+  floatBar.hidden = !(count > 0 && state.appTab !== 'print');
   document.getElementById('float-cart-items').textContent = `${count} item${count === 1 ? '' : 's'} in bag`;
   document.getElementById('float-cart-total').textContent = `₹${total} total`;
 
-  const emptyState = document.getElementById('cart-empty-state');
-  const filledState = document.getElementById('cart-filled-state');
-  emptyState.hidden = count > 0;
-  filledState.hidden = count === 0;
+  document.getElementById('cart-empty-state').hidden = count > 0;
+  document.getElementById('cart-filled-state').hidden = count === 0;
 
-  const listEl = document.getElementById('cart-items-list');
-  listEl.innerHTML = lineItems
+  document.getElementById('cart-items-list').innerHTML = lineItems
     .map(
       (item) => `
       <li class="cart-row">
@@ -423,9 +302,6 @@ function updateCartUI() {
   document.getElementById('checkout-btn-total').textContent = `₹${total}`;
 }
 
-// =========================================================
-// PRINT & XEROX STUDIO
-// =========================================================
 async function estimatePdfPages(file) {
   if (!file || !file.name.toLowerCase().endsWith('.pdf')) return null;
   try {
@@ -493,13 +369,9 @@ async function handlePrintSubmit(e) {
       fd.set('sampleFileName', state.sampleFileName);
     }
 
-    const res = await fetch('/api/print-jobs', { method: 'POST', body: fd });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Could not queue print job.');
-
-    await fetchOrders();
+    const data = await createPrintOrder(fd);
+    await refreshOrders();
     renderStudentOrders();
-    renderVendorOrders();
     openReceiptDialog(data.order);
   } catch (err) {
     alert(err.message);
@@ -508,9 +380,6 @@ async function handlePrintSubmit(e) {
   }
 }
 
-// =========================================================
-// CHECKOUT & RECEIPT DIALOGS
-// =========================================================
 async function handleCheckoutSubmit(e) {
   e.preventDefault();
   const form = e.currentTarget;
@@ -533,7 +402,7 @@ async function handleCheckoutSubmit(e) {
 
   try {
     const { lineItems } = computeCartTotals();
-    const payload = {
+    const data = await createOrder({
       studentName: form.studentName.value.trim(),
       studentPhone: form.studentPhone.value.trim(),
       locationId: form.locationId.value,
@@ -541,15 +410,7 @@ async function handleCheckoutSubmit(e) {
       promoCode: state.promoApplied ? 'SANDIPFIRST' : '',
       paymentMethod: form.querySelector('input[name="paymentMethod"]:checked')?.value || 'UPI',
       items: lineItems.map((i) => ({ id: i.id, qty: i.qty }))
-    };
-
-    const res = await fetch('/api/orders', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Order placement failed.');
 
     state.cart = {};
     state.promoApplied = false;
@@ -558,9 +419,8 @@ async function handleCheckoutSubmit(e) {
     updateCartUI();
 
     document.getElementById('cart-dialog').close();
-    await fetchOrders();
+    await refreshOrders();
     renderStudentOrders();
-    renderVendorOrders();
     openReceiptDialog(data.order);
   } catch (err) {
     errEl.textContent = err.message;
@@ -582,9 +442,6 @@ function openReceiptDialog(order) {
   announce(`Order ${order.id} confirmed!`);
 }
 
-// =========================================================
-// LIVE ORDERS & SHOPKEEPER PORTAL RENDERING
-// =========================================================
 const STATUS_LABELS = {
   placed: 'Order Placed',
   accepted: 'Shop Accepted',
@@ -595,12 +452,11 @@ const STATUS_LABELS = {
 };
 
 function renderPipeline(order) {
-  const orderFlow =
+  const flow =
     order.fulfillment === 'pickup'
       ? ['placed', 'accepted', 'preparing', 'ready_for_pickup']
       : ['placed', 'accepted', 'preparing', 'out_for_delivery'];
-  const currentIdx = order.status === 'completed' ? 4 : orderFlow.indexOf(order.status);
-
+  const currentIdx = order.status === 'completed' ? 4 : flow.indexOf(order.status);
   const labels =
     order.fulfillment === 'pickup'
       ? ['Queued', 'Accepted', 'Printing', 'Ready']
@@ -608,12 +464,7 @@ function renderPipeline(order) {
 
   return `
     <div class="status-pipeline" aria-label="Order progress">
-      ${labels
-        .map(
-          (lbl, idx) =>
-            `<span class="pipe-step ${idx <= currentIdx ? 'is-done' : ''}">${lbl}</span>`
-        )
-        .join('')}
+      ${labels.map((lbl, idx) => `<span class="pipe-step ${idx <= currentIdx ? 'is-done' : ''}">${lbl}</span>`).join('')}
     </div>
   `;
 }
@@ -623,7 +474,7 @@ function renderStudentOrders() {
   if (!container) return;
 
   if (state.orders.length === 0) {
-    container.innerHTML = `<div class="order-card"><p>No orders placed yet. Try ordering snacks, food, or a printout!</p></div>`;
+    container.innerHTML = `<div class="order-card glass-panel"><p>No orders placed yet. Add snacks, food, or printouts to get started!</p></div>`;
     return;
   }
 
@@ -631,7 +482,7 @@ function renderStudentOrders() {
     .slice(0, 15)
     .map(
       (o) => `
-      <article class="order-card">
+      <article class="order-card glass-panel">
         <div class="order-card-head">
           <span class="mono-id"><strong>${escapeHtml(o.id)}</strong></span>
           <span class="status-badge status-${escapeHtml(o.status)}">${escapeHtml(STATUS_LABELS[o.status] || o.status)}</span>
@@ -652,95 +503,11 @@ function renderStudentOrders() {
     .join('');
 }
 
-function renderVendorOrders() {
-  const m = state.metrics;
-  document.getElementById('kpi-total-orders').textContent = String(m.totalOrders || 0);
-  document.getElementById('kpi-active-orders').textContent = String(m.activeOrders || 0);
-  document.getElementById('kpi-calls-saved').textContent = String(m.busyCallsEliminated || 0);
-  document.getElementById('kpi-km-saved').textContent = `${m.kmWalkSaved || 0} km`;
-  document.getElementById('kpi-gmv').textContent = `₹${m.totalRevenue || 0}`;
-
-  const grid = document.getElementById('vendor-orders-grid');
-  if (!grid) return;
-
-  const filtered = state.orders.filter(
-    (o) => state.vendorFilter === 'all' || o.kind === state.vendorFilter
-  );
-
-  grid.innerHTML = filtered
-    .map((o) => {
-      const nextActions = [];
-      if (o.status === 'placed') {
-        nextActions.push({ status: 'accepted', label: 'Accept Ticket' });
-      } else if (o.status === 'accepted') {
-        nextActions.push({ status: 'preparing', label: o.kind === 'print' ? 'Start Printing' : 'Preparing Order' });
-      } else if (o.status === 'preparing') {
-        nextActions.push({
-          status: o.fulfillment === 'pickup' ? 'ready_for_pickup' : 'out_for_delivery',
-          label: o.fulfillment === 'pickup' ? 'Ready for Pickup' : 'Dispatch Runner'
-        });
-      } else if (o.status === 'ready_for_pickup' || o.status === 'out_for_delivery') {
-        nextActions.push({ status: 'completed', label: 'Mark Completed' });
-      }
-
-      const fileDownloadBtn = o.printSpec?.storedFile
-        ? `<a class="btn-outline btn-sm" href="/api/uploads/${encodeURIComponent(o.printSpec.storedFile)}">Download File</a>`
-        : '';
-
-      return `
-        <article class="order-card">
-          <div class="order-card-head">
-            <span class="mono-id"><strong>${escapeHtml(o.id)}</strong> &bull; ${escapeHtml(o.kind.toUpperCase())}</span>
-            <span class="status-badge status-${escapeHtml(o.status)}">${escapeHtml(STATUS_LABELS[o.status] || o.status)}</span>
-          </div>
-          <p class="order-meta-line"><strong>${escapeHtml(o.studentName)}</strong> (${escapeHtml(o.studentPhone)})</p>
-          <p class="order-meta-line">📍 ${escapeHtml(o.locationName)} — ${escapeHtml(o.roomNote)}</p>
-          <ul class="order-items-mini">
-            ${o.items.map((it) => `<li>${it.qty} &times; ${escapeHtml(it.name)}</li>`).join('')}
-          </ul>
-          <div class="vendor-actions">
-            ${nextActions
-              .map(
-                (act) =>
-                  `<button type="button" class="btn-primary btn-sm" data-advance-order="${escapeHtml(o.id)}" data-next-status="${act.status}">${act.label}</button>`
-              )
-              .join('')}
-            ${fileDownloadBtn}
-            <strong style="margin-inline-start: auto;">₹${o.total}</strong>
-          </div>
-        </article>
-      `;
-    })
-    .join('');
-}
-
-// =========================================================
-// EVENT WIRING
-// =========================================================
-function bindGlobalEvents() {
-  document.addEventListener('click', async (e) => {
-    const viewTrigger = e.target.closest('[data-view-target]');
-    if (viewTrigger) {
-      e.preventDefault();
-      switchView(viewTrigger.dataset.viewTarget, viewTrigger.dataset.appTab);
-      return;
-    }
-
-    const tabTrigger = e.target.closest('[data-app-tab]');
-    if (tabTrigger && !tabTrigger.hasAttribute('data-view-target')) {
-      switchAppTab(tabTrigger.dataset.appTab);
-      return;
-    }
-
-    const jumpTrigger = e.target.closest('[data-app-tab-jump]');
-    if (jumpTrigger) {
-      switchAppTab(jumpTrigger.dataset.appTabJump);
-      return;
-    }
-
-    const mapPin = e.target.closest('[data-map-loc]');
-    if (mapPin) {
-      selectMapLocation(mapPin.dataset.mapLoc);
+function bindEvents() {
+  document.addEventListener('click', (e) => {
+    const tabBtn = e.target.closest('[data-app-tab]');
+    if (tabBtn) {
+      switchAppTab(tabBtn.dataset.appTab);
       return;
     }
 
@@ -751,41 +518,10 @@ function bindGlobalEvents() {
       return;
     }
 
-    const vendorChip = e.target.closest('[data-vendor-filter]');
-    if (vendorChip) {
-      state.vendorFilter = vendorChip.dataset.vendorFilter;
-      document.querySelectorAll('[data-vendor-filter]').forEach((c) => {
-        c.classList.toggle('is-active', c.dataset.vendorFilter === state.vendorFilter);
-      });
-      renderVendorOrders();
-      return;
-    }
-
     const qtyBtn = e.target.closest('[data-qty-delta]');
     if (qtyBtn) {
       adjustCart(qtyBtn.dataset.itemId, Number(qtyBtn.dataset.qtyDelta));
-      return;
     }
-
-    const advanceBtn = e.target.closest('[data-advance-order]');
-    if (advanceBtn) {
-      advanceBtn.disabled = true;
-      await fetch(`/api/orders/${encodeURIComponent(advanceBtn.dataset.advanceOrder)}/status`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: advanceBtn.dataset.nextStatus })
-      });
-      await fetchOrders();
-      renderVendorOrders();
-      renderStudentOrders();
-      announce(`Updated order ${advanceBtn.dataset.advanceOrder}.`);
-    }
-  });
-
-  document.getElementById('map-order-here-btn')?.addEventListener('click', () => {
-    state.selectedLocationId = state.mapLocationId;
-    renderLocationSelects();
-    switchView('app', 'catalog');
   });
 
   document.getElementById('active-location-select')?.addEventListener('change', (e) => {
@@ -803,7 +539,6 @@ function bindGlobalEvents() {
     renderCatalog();
   });
 
-  // Cart & Receipt Dialogs
   const cartDialog = document.getElementById('cart-dialog');
   const receiptDialog = document.getElementById('receipt-dialog');
 
@@ -826,7 +561,7 @@ function bindGlobalEvents() {
   document.getElementById('receipt-close-btn')?.addEventListener('click', () => receiptDialog.close());
   document.getElementById('receipt-track-btn')?.addEventListener('click', () => {
     receiptDialog.close();
-    switchView('app', 'orders');
+    switchAppTab('orders');
   });
 
   document.getElementById('apply-promo-btn')?.addEventListener('click', () => {
@@ -845,12 +580,9 @@ function bindGlobalEvents() {
   const checkoutForm = document.getElementById('checkout-form');
   checkoutForm?.addEventListener('submit', handleCheckoutSubmit);
   checkoutForm?.addEventListener('input', (e) => {
-    if (e.target.matches('input, select')) {
-      e.target.removeAttribute('aria-invalid');
-    }
+    if (e.target.matches('input, select')) e.target.removeAttribute('aria-invalid');
   });
 
-  // Print Studio listeners
   const printForm = document.getElementById('print-job-form');
   printForm?.addEventListener('input', updatePrintSummary);
   printForm?.addEventListener('change', updatePrintSummary);
@@ -878,32 +610,15 @@ function bindGlobalEvents() {
     announce('Sample document EE_Project_Report.pdf loaded with 14 pages.');
   });
 
-  // Refresh & Rush Hour Simulator
   document.getElementById('refresh-orders-btn')?.addEventListener('click', async () => {
-    await fetchOrders();
+    await refreshOrders();
     renderStudentOrders();
-  });
-
-  document.getElementById('simulate-rush-btn')?.addEventListener('click', async (e) => {
-    const btn = e.currentTarget;
-    btn.disabled = true;
-    btn.textContent = 'Dispatching 5 Simultaneous Orders...';
-    try {
-      await fetch('/api/simulate-rush', { method: 'POST' });
-      await fetchOrders();
-      renderVendorOrders();
-      renderStudentOrders();
-      announce('5 concurrent rush-hour student orders added to queue with zero busy calls.');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = '⚡ Simulate 5 Simultaneous Rush Orders';
-    }
   });
 }
 
 function registerPWA() {
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
   const installBtn = document.getElementById('install-pwa-btn');
   window.addEventListener('beforeinstallprompt', (e) => {

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FF6B00">
+  <meta name="description" content="Zwinkit Shopkeeper &amp; Runner Console — Zero-busy-line campus order management for Sandip University, Nashik.">
+  <title>Shopkeeper Portal | Zwinkit — Sandip University, Nashik</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/icon.svg" alt="" width="38" height="38" class="brand-logo">
+        <span class="brand-text">
+          <span class="brand-name">Zwinkit Partner</span>
+          <span class="brand-sub">Shopkeeper &amp; Runner Console</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Partner Navigation">
+        <a href="./index.html" class="nav-link-pill">&larr; Campus Site</a>
+        <span class="nav-link-pill is-active">Live Queue</span>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-pressed="false">🌙 Dark Glass</button>
+        <button type="button" id="refresh-vendor-btn" class="btn-outline btn-sm">Refresh Queue</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div class="vendor-header">
+      <div>
+        <p class="eyebrow">Separate Shopkeeper Terminal &bull; Zero Busy Phone Lines</p>
+        <h1>Partner Order &amp; Print Queue</h1>
+        <p>Manage incoming canteen, quick-mart, and Xerox orders from students across Sandip University.</p>
+      </div>
+      <button type="button" id="simulate-rush-btn" class="btn-primary btn-lg">
+        ⚡ Simulate 5 Simultaneous Rush Orders
+      </button>
+    </div>
+
+    <dl class="vendor-kpis">
+      <div class="kpi-card glass-panel">
+        <dt>Total Orders</dt>
+        <dd id="kpi-total-orders">0</dd>
+      </div>
+      <div class="kpi-card glass-panel">
+        <dt>Active Queue</dt>
+        <dd id="kpi-active-orders">0</dd>
+      </div>
+      <div class="kpi-card glass-panel">
+        <dt>Busy Calls Eliminated</dt>
+        <dd id="kpi-calls-saved">0</dd>
+      </div>
+      <div class="kpi-card glass-panel">
+        <dt>Campus Walk Saved</dt>
+        <dd id="kpi-km-saved">0 km</dd>
+      </div>
+      <div class="kpi-card glass-panel">
+        <dt>GMV Volume</dt>
+        <dd id="kpi-gmv">₹0</dd>
+      </div>
+    </dl>
+
+    <div class="vendor-filter-row">
+      <div class="category-chips" role="group" aria-label="Filter vendor tickets">
+        <button type="button" class="chip is-active" data-vendor-filter="all">All Tickets</button>
+        <button type="button" class="chip" data-vendor-filter="food">🍔 Food</button>
+        <button type="button" class="chip" data-vendor-filter="essentials">⚡ Essentials</button>
+        <button type="button" class="chip" data-vendor-filter="print">🖨️ Printouts</button>
+        <button type="button" class="chip" data-vendor-filter="mixed">🔀 Mixed Carts</button>
+      </div>
+
+      <div class="vendor-select-wrap">
+        <label for="shop-selector" class="visually-hidden">Filter by campus shop</label>
+        <select id="shop-selector" name="shop">
+          <option value="all">All Partner Shops</option>
+          <option value="Sandip Main Canteen">Sandip Main Canteen</option>
+          <option value="SITRC Hangout Café">SITRC Hangout Café</option>
+          <option value="Mahiravani Quick Mart">Mahiravani Quick Mart</option>
+          <option value="Sandip Xerox &amp; Print Studio">Sandip Xerox &amp; Print Studio</option>
+          <option value="Hostel Night Canteen">Hostel Night Canteen</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="vendor-orders-grid" class="vendor-orders-grid" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Zwinkit Partner Console</strong> &mdash; Dedicated Shopkeeper &amp; Runner App for Sandip University, Nashik.</p>
+      <div class="footer-links">
+        <a href="./index.html">Campus Pitch Site</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/shopkeeper.js"></script>
+</body>
+</html>
