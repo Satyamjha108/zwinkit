@@ -24,15 +24,38 @@ const STATUS_LABELS = {
   completed: 'Delivered / Collected'
 };
 
+let toastTimer = null;
+
 function announce(msg) {
   const el = document.getElementById('live-announcer');
   if (el) el.textContent = msg;
+  const toast = document.getElementById('toast-banner');
+  if (toast) {
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.hidden = true;
+    }, 3200);
+  }
+}
+
+function timeAgo(iso) {
+  const mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (mins < 1) return 'Just now';
+  if (mins < 60) return `${mins}m ago`;
+  return `${Math.round(mins / 60)}h ago`;
 }
 
 async function refresh() {
   const data = await getOrders();
   state.orders = data.orders || [];
   state.metrics = data.metrics || {};
+  const syncPill = document.getElementById('sync-status-pill');
+  if (syncPill && data.database) {
+    const label = data.database === 'mongodb' ? 'MongoDB Synced' : 'Live Cloud Sync';
+    syncPill.innerHTML = `<span class="dot-pulse" aria-hidden="true"></span> ${label}`;
+  }
   render();
 }
 
@@ -43,6 +66,20 @@ function render() {
   document.getElementById('kpi-calls-saved').textContent = String(m.busyCallsEliminated || 0);
   document.getElementById('kpi-km-saved').textContent = `${m.kmWalkSaved || 0} km`;
   document.getElementById('kpi-gmv').textContent = `₹${m.totalRevenue || 0}`;
+
+  const strip = document.getElementById('queue-summary-strip');
+  if (strip) {
+    const placed = state.orders.filter((o) => o.status === 'placed' || o.status === 'accepted').length;
+    const prep = state.orders.filter((o) => o.status === 'preparing').length;
+    const out = state.orders.filter((o) => o.status === 'out_for_delivery' || o.status === 'ready_for_pickup').length;
+    const done = state.orders.filter((o) => o.status === 'completed').length;
+    strip.innerHTML = `
+      <span class="queue-pill">🟡 New / Accepted: ${placed}</span>
+      <span class="queue-pill">🟣 Preparing / Printing: ${prep}</span>
+      <span class="queue-pill">🟢 Ready / Out: ${out}</span>
+      <span class="queue-pill">⚪ Completed: ${done}</span>
+    `;
+  }
 
   const grid = document.getElementById('vendor-orders-grid');
   if (!grid) return;
@@ -83,7 +120,7 @@ function render() {
       return `
         <article class="order-card glass-panel">
           <div class="order-card-head">
-            <span class="mono-id"><strong>${escapeHtml(o.id)}</strong> &bull; ${escapeHtml(o.kind.toUpperCase())}</span>
+            <span class="mono-id"><strong>${escapeHtml(o.id)}</strong> &bull; ${escapeHtml(o.kind.toUpperCase())} &bull; ${timeAgo(o.createdAt)}</span>
             <span class="status-badge status-${escapeHtml(o.status)}">${escapeHtml(STATUS_LABELS[o.status] || o.status)}</span>
           </div>
           <p class="order-meta-line"><strong>${escapeHtml(o.vendorName)}</strong></p>
@@ -100,7 +137,7 @@ function render() {
               )
               .join('')}
             ${fileDownloadBtn}
-            <strong style="margin-inline-start: auto;">₹${o.total}</strong>
+            <strong class="ticket-total">₹${o.total}</strong>
           </div>
         </article>
       `;

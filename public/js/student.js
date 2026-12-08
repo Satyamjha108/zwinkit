@@ -34,9 +34,20 @@ function saveCart() {
   localStorage.setItem('zwinkit_cart', JSON.stringify(state.cart));
 }
 
+let toastTimer = null;
+
 function announce(message) {
   const el = document.getElementById('live-announcer');
   if (el) el.textContent = message;
+  const toast = document.getElementById('toast-banner');
+  if (toast) {
+    toast.textContent = message;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.hidden = true;
+    }, 3200);
+  }
 }
 
 function installDialogClosedByFallback() {
@@ -101,6 +112,11 @@ async function refreshOrders() {
   state.metrics = data.metrics || {};
   const badge = document.getElementById('active-orders-badge');
   if (badge) badge.textContent = String(state.metrics.activeOrders || 0);
+  const syncPill = document.getElementById('sync-status-pill');
+  if (syncPill && data.database) {
+    const label = data.database === 'mongodb' ? 'MongoDB Synced' : 'Live Cloud Sync';
+    syncPill.innerHTML = `<span class="dot-pulse" aria-hidden="true"></span> ${label}`;
+  }
 }
 
 function switchAppTab(tabName) {
@@ -185,7 +201,13 @@ function renderCatalog(verticalOverride) {
   });
 
   if (filtered.length === 0) {
-    grid.innerHTML = `<div class="order-card glass-panel"><h3>No matching campus items</h3><p class="order-meta-line">Try clearing your search or switching category pills.</p></div>`;
+    grid.innerHTML = `
+      <div class="order-card glass-panel">
+        <h3>No matching campus items</h3>
+        <p class="order-meta-line">Try clearing your search or switching category pills.</p>
+        <button type="button" class="btn-outline btn-sm" id="reset-catalog-filters-btn">Show All Items</button>
+      </div>
+    `;
     return;
   }
 
@@ -193,6 +215,7 @@ function renderCatalog(verticalOverride) {
     .map((item) => {
       const qty = state.cart[item.id] || 0;
       const vendor = getVendorName(item.vendorId);
+      const pctOff = item.mrp > item.price ? Math.round(((item.mrp - item.price) / item.mrp) * 100) : 0;
       const actionHtml =
         qty > 0
           ? `<div class="qty-stepper" aria-label="Quantity for ${escapeHtml(item.name)}">
@@ -210,13 +233,13 @@ function renderCatalog(verticalOverride) {
           </div>
           <div class="product-body">
             <h3>${escapeHtml(item.name)}</h3>
-            <p class="product-vendor">${escapeHtml(vendor)} &bull; ~${item.prepMins}m prep</p>
+            <p class="product-vendor">${escapeHtml(vendor)} &bull; ⚡ ${item.prepMins}m prep</p>
             <p class="product-unit">${escapeHtml(item.unit)}</p>
           </div>
           <div class="product-footer">
             <div class="price-group">
               <span class="price-now">₹${item.price}</span>
-              ${item.mrp > item.price ? `<span class="price-mrp">₹${item.mrp}</span>` : ''}
+              ${item.mrp > item.price ? `<span class="price-mrp">₹${item.mrp}</span><span class="discount-badge">${pctOff}% OFF</span>` : ''}
             </div>
             ${actionHtml}
           </div>
@@ -481,7 +504,9 @@ function renderStudentOrders() {
   container.innerHTML = state.orders
     .slice(0, 15)
     .map(
-      (o) => `
+      (o) => {
+        const reorderable = o.items?.some((it) => it.id && state.catalog.items.some((c) => c.id === it.id));
+        return `
       <article class="order-card glass-panel">
         <div class="order-card-head">
           <span class="mono-id"><strong>${escapeHtml(o.id)}</strong></span>
@@ -495,10 +520,14 @@ function renderStudentOrders() {
         ${renderPipeline(o)}
         <div class="order-card-head">
           <span class="order-meta-line">${escapeHtml(o.paymentMethod)}</span>
-          <strong>Total: ₹${o.total}</strong>
+          <div style="display:flex;align-items:center;gap:0.55rem;">
+            ${reorderable ? `<button type="button" class="btn-outline btn-sm" data-reorder-id="${escapeHtml(o.id)}">Order Again</button>` : ''}
+            <strong>Total: ₹${o.total}</strong>
+          </div>
         </div>
       </article>
-    `
+    `;
+      }
     )
     .join('');
 }
@@ -515,6 +544,36 @@ function bindEvents() {
     if (catChip) {
       state.category = catChip.dataset.category;
       renderCatalog();
+      return;
+    }
+
+    if (e.target.closest('#reset-catalog-filters-btn')) {
+      state.category = 'all';
+      state.searchQuery = '';
+      const searchInput = document.getElementById('catalog-search-input');
+      if (searchInput) searchInput.value = '';
+      switchAppTab('catalog');
+      return;
+    }
+
+    const reorderBtn = e.target.closest('[data-reorder-id]');
+    if (reorderBtn) {
+      const ord = state.orders.find((o) => o.id === reorderBtn.dataset.reorderId);
+      if (ord) {
+        let added = 0;
+        for (const it of ord.items || []) {
+          if (it.id && state.catalog.items.some((c) => c.id === it.id)) {
+            state.cart[it.id] = Math.min(20, (state.cart[it.id] || 0) + (Number(it.qty) || 1));
+            added++;
+          }
+        }
+        if (added > 0) {
+          saveCart();
+          updateCartUI();
+          announce(`Added ${added} item(s) from ${ord.id} to your cart.`);
+          document.getElementById('cart-dialog')?.showModal();
+        }
+      }
       return;
     }
 

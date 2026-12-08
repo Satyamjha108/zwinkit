@@ -16,6 +16,7 @@
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
   <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast-banner" class="toast-banner" role="status" hidden></div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -33,6 +34,7 @@
       </nav>
 
       <div class="header-actions">
+        <span id="sync-status-pill" class="sync-pill"><span class="dot-pulse" aria-hidden="true"></span> Live Queue Sync</span>
         <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-pressed="false">🌙 Dark Glass</button>
         <button type="button" id="refresh-vendor-btn" class="btn-outline btn-sm">Refresh Queue</button>
       </div>
@@ -96,6 +98,7 @@
       </div>
     </div>
 
+    <div id="queue-summary-strip" class="queue-summary-strip" aria-label="Order stage breakdown"></div>
     <div id="vendor-orders-grid" class="vendor-orders-grid" aria-live="polite"></div>
   </main>
 

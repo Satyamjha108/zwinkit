@@ -17,6 +17,7 @@
 <body class="has-bottom-nav">
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
   <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast-banner" class="toast-banner" role="status" hidden></div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -58,6 +59,7 @@
         <label for="active-location-select" class="location-label">Delivering to Campus Block:</label>
         <select id="active-location-select" name="active_location" class="location-select"></select>
         <span id="active-eta-pill" class="eta-pill">⚡ 12 min ETA</span>
+        <span id="sync-status-pill" class="sync-pill"><span class="dot-pulse" aria-hidden="true"></span> Live Cloud Sync</span>
       </div>
 
       <div class="app-subtabs" role="tablist" aria-label="Student App Sections">
