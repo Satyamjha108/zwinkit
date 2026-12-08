@@ -16,7 +16,10 @@
   ],
   "license": "MIT",
   "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/functions": "^6.2.0",
     "express": "^5.1.0",
+    "mongodb": "^7.10.0",
     "multer": "^2.0.0"
   }
 }

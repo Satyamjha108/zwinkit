@@ -55,8 +55,17 @@ const RUNNERS = [
 
 const LOCAL_STORE_KEY = 'zwinkit_static_store_v1';
 const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('zwinkit_sync') : null;
+const PROD_API_ORIGIN = 'https://zwinkit-sandip.netlify.app';
 
 let backendMode = null; // 'api' | 'static'
+
+export function apiUrl(path) {
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  if (typeof window !== 'undefined' && window.location?.protocol === 'file:') {
+    return `${PROD_API_ORIGIN}${clean}`;
+  }
+  return `.${clean}`;
+}
 
 function createSeedStore() {
   const now = Date.now();
@@ -176,14 +185,14 @@ function computeMetrics(orders) {
 async function detectMode() {
   if (backendMode) return backendMode;
   try {
-    const res = await fetch('./api/catalog', { headers: { Accept: 'application/json' } });
+    const res = await fetch(apiUrl('/api/catalog'), { headers: { Accept: 'application/json' } });
     const ct = res.headers.get('content-type') || '';
     if (res.ok && ct.includes('application/json')) {
       backendMode = 'api';
       return 'api';
     }
   } catch {
-    // static mode fallback
+    // static/offline fallback
   }
   backendMode = 'static';
   return 'static';
@@ -192,7 +201,7 @@ async function detectMode() {
 export async function getCatalog() {
   const mode = await detectMode();
   if (mode === 'api') {
-    const res = await fetch('./api/catalog');
+    const res = await fetch(apiUrl('/api/catalog'));
     return res.json();
   }
   return { locations: CAMPUS_LOCATIONS, vendors: VENDORS, items: CATALOG_ITEMS };
@@ -201,7 +210,7 @@ export async function getCatalog() {
 export async function getOrders() {
   const mode = await detectMode();
   if (mode === 'api') {
-    const res = await fetch('./api/orders');
+    const res = await fetch(apiUrl('/api/orders'));
     return res.json();
   }
   const store = readLocalStore();
@@ -211,7 +220,7 @@ export async function getOrders() {
 export async function createOrder(payload) {
   const mode = await detectMode();
   if (mode === 'api') {
-    const res = await fetch('./api/orders', {
+    const res = await fetch(apiUrl('/api/orders'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -275,7 +284,7 @@ export async function createOrder(payload) {
 export async function createPrintOrder(formData) {
   const mode = await detectMode();
   if (mode === 'api') {
-    const res = await fetch('./api/print-jobs', { method: 'POST', body: formData });
+    const res = await fetch(apiUrl('/api/print-jobs'), { method: 'POST', body: formData });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Could not queue print job.');
     return data;
@@ -331,7 +340,7 @@ export async function createPrintOrder(formData) {
 export async function updateOrderStatus(orderId, status) {
   const mode = await detectMode();
   if (mode === 'api') {
-    const res = await fetch(`./api/orders/${encodeURIComponent(orderId)}/status`, {
+    const res = await fetch(apiUrl(`/api/orders/${encodeURIComponent(orderId)}/status`), {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status })
@@ -353,7 +362,7 @@ export async function updateOrderStatus(orderId, status) {
 export async function simulateRushOrders() {
   const mode = await detectMode();
   if (mode === 'api') {
-    const res = await fetch('./api/simulate-rush', { method: 'POST' });
+    const res = await fetch(apiUrl('/api/simulate-rush'), { method: 'POST' });
     return res.json();
   }
 

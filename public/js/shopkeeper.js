@@ -4,7 +4,8 @@ import {
   simulateRushOrders,
   onOrdersSynced,
   initThemeToggle,
-  escapeHtml
+  escapeHtml,
+  apiUrl
 } from './store.js';
 
 const state = {
@@ -76,7 +77,7 @@ function render() {
       }
 
       const fileDownloadBtn = o.printSpec?.storedFile
-        ? `<a class="btn-outline btn-sm" href="./api/uploads/${encodeURIComponent(o.printSpec.storedFile)}">Download File</a>`
+        ? `<a class="btn-outline btn-sm" href="${apiUrl(`/api/uploads/${encodeURIComponent(o.printSpec.storedFile)}`)}">Download File</a>`
         : '';
 
       return `
