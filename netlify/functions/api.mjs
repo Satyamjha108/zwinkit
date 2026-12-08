@@ -1,6 +1,5 @@
 import { getStore } from '@netlify/blobs';
 import core from '../../lib/zwinkit-core.js';
-import mongoStore from '../../lib/mongo-store.js';
 
 const {
   CAMPUS_LOCATIONS,
@@ -33,8 +32,10 @@ async function getActiveBackend() {
   const mongoUri = Netlify.env.get('MONGODB_URI');
   if (mongoUri) {
     try {
+      const mongoMod = await import('../../lib/mongo-store.js');
+      const mongoStore = mongoMod.default || mongoMod;
       const { db } = await mongoStore.getDb(mongoUri);
-      return { kind: 'mongodb', db };
+      return { kind: 'mongodb', db, mongoStore };
     } catch (err) {
       console.error('MongoDB connection failed, falling back to Netlify Blobs:', err.message);
     }
@@ -64,7 +65,7 @@ export default async (req) => {
     if (method === 'GET' && path === '/orders') {
       const backend = await getActiveBackend();
       if (backend.kind === 'mongodb') {
-        const orders = await mongoStore.listOrders(backend.db);
+        const orders = await backend.mongoStore.listOrders(backend.db);
         return Response.json({ orders, metrics: computeMetrics(orders), database: 'mongodb' });
       }
       const { state } = await getBlobState();
@@ -76,10 +77,10 @@ export default async (req) => {
       const backend = await getActiveBackend();
 
       if (backend.kind === 'mongodb') {
-        const seq = await mongoStore.nextOrderSeq(backend.db);
+        const seq = await backend.mongoStore.nextOrderSeq(backend.db);
         const result = buildCartOrderObject(body, seq);
         if (result.error) return Response.json({ error: result.error }, { status: 400 });
-        await mongoStore.insertOrder(backend.db, result.order);
+        await backend.mongoStore.insertOrder(backend.db, result.order);
         return Response.json({ order: result.order }, { status: 201 });
       }
 
@@ -115,10 +116,10 @@ export default async (req) => {
 
       const backend = await getActiveBackend();
       if (backend.kind === 'mongodb') {
-        const seq = await mongoStore.nextOrderSeq(backend.db);
+        const seq = await backend.mongoStore.nextOrderSeq(backend.db);
         const result = buildPrintOrderObject({ fields, fileLabel, storedFile, nextOrderNum: seq });
         if (result.error) return Response.json({ error: result.error }, { status: 400 });
-        await mongoStore.insertOrder(backend.db, result.order);
+        await backend.mongoStore.insertOrder(backend.db, result.order);
         return Response.json({ order: result.order }, { status: 201 });
       }
 
@@ -142,7 +143,7 @@ export default async (req) => {
 
       const backend = await getActiveBackend();
       if (backend.kind === 'mongodb') {
-        const order = await mongoStore.setOrderStatus(backend.db, orderId, status);
+        const order = await backend.mongoStore.setOrderStatus(backend.db, orderId, status);
         if (!order) return Response.json({ error: 'Order not found.' }, { status: 404 });
         return Response.json({ order });
       }
@@ -162,7 +163,7 @@ export default async (req) => {
       const templates = buildRushOrderTemplates();
 
       if (backend.kind === 'mongodb') {
-        const created = await mongoStore.insertRushOrders(backend.db, templates);
+        const created = await backend.mongoStore.insertRushOrders(backend.db, templates);
         return Response.json({ createdCount: created.length, orders: created }, { status: 201 });
       }
 
