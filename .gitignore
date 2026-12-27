@@ -2,6 +2,7 @@ node_modules/
 uploads/*
 !uploads/.gitkeep
 data/store.json
+data/backups/
 android/build/
 android/variants/
 android/*.keystore
