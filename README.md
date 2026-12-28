@@ -3,11 +3,11 @@
 An **Essentials of Entrepreneurship (EE)** venture built for the **250+ acre Sandip University, Nashik (Mahiravani)** campus—featuring a **Glassmorphism UI**, **separate Student & Shopkeeper apps** (Web + Android APKs), and a **Node.js + MongoDB backend**.
 
 ## Live Links (Public)
-- **Campus Pitch Website:** https://satyamjha108.github.io/zwinkit/
-- **Student App (Web + PWA):** https://satyamjha108.github.io/zwinkit/app.html
-- **Shopkeeper & Runner Console:** https://satyamjha108.github.io/zwinkit/shopkeeper.html
-- **Student Android APK:** https://satyamjha108.github.io/zwinkit/downloads/zwinkit-student.apk (`public/downloads/zwinkit-student.apk`)
-- **Shopkeeper Android APK:** https://satyamjha108.github.io/zwinkit/downloads/zwinkit-shopkeeper.apk (`public/downloads/zwinkit-shopkeeper.apk`)
+- **Campus Pitch Website:** https://satyamkumar.me/zwinkit/
+- **Student App (Web + PWA):** https://satyamkumar.me/zwinkit/app.html
+- **Shopkeeper & Runner Console:** https://satyamkumar.me/zwinkit/shopkeeper.html
+- **Student Android APK:** https://satyamkumar.me/zwinkit/downloads/zwinkit-student.apk (`public/downloads/zwinkit-student.apk`)
+- **Shopkeeper Android APK:** https://satyamkumar.me/zwinkit/downloads/zwinkit-shopkeeper.apk (`public/downloads/zwinkit-shopkeeper.apk`)
 
 ---
 
