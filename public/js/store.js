@@ -414,7 +414,7 @@ export function initThemeToggle(btnEl) {
     const isDark =
       document.documentElement.dataset.theme === 'dark' ||
       (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    btnEl.textContent = isDark ? '☀️ Light Glass' : '🌙 Dark Glass';
+    btnEl.textContent = isDark ? 'Paper' : 'Obsidian';
     btnEl.setAttribute('aria-pressed', String(isDark));
   };
   syncLabel();

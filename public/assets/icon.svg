@@ -1,14 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Zwinkit App Icon">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF6B00" />
-      <stop offset="100%" stop-color="#E11D48" />
-    </linearGradient>
-    <linearGradient id="bolt" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FDE047" />
-      <stop offset="100%" stop-color="#FFFFFF" />
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="116" fill="url(#bg)" />
-  <path d="M128 148h256l-132 108h116l-140 120 34-92H144l120-100H128z" fill="url(#bolt)" />
+  <rect width="512" height="512" fill="#11110E" />
+  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#C29547" stroke-width="14" />
+  <path d="M132 148h248v38L216 326h164v38H132v-38l164-140H132z" fill="#C29547" />
 </svg>

@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FF6B00">
-  <meta name="description" content="Zwinkit Student App — Order food, snacks, stationery &amp; printouts on Sandip University, Nashik campus.">
-  <title>Student App | Zwinkit — Sandip University, Nashik</title>
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#11110E">
+  <meta name="description" content="Zwinkit Student App: Order food, snacks, stationery &amp; printouts on Sandip University, Nashik campus.">
+  <title>Student App | Zwinkit, Sandip University Nashik</title>
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body class="has-bottom-nav">
@@ -22,7 +22,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="./index.html" class="brand">
-        <img src="./assets/icon.svg" alt="" width="38" height="38" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">
           <span class="brand-name">Zwinkit Student</span>
           <span class="brand-sub">Sandip University, Nashik</span>
@@ -39,10 +39,10 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-pressed="false">🌙 Dark Glass</button>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-pressed="true">Paper</button>
         <button type="button" id="install-pwa-btn" class="btn-ghost btn-sm" hidden>Install App</button>
         <button type="button" id="open-cart-btn" class="cart-trigger" aria-label="Open campus cart">
-          <span aria-hidden="true">🛒</span>
+          <span>Cart</span>
           <span id="header-cart-count" class="cart-badge">0</span>
           <span id="header-cart-total" class="cart-total-label">₹0</span>
         </button>
@@ -54,20 +54,20 @@
     <h1 class="visually-hidden">Zwinkit Student Delivery &amp; Print App</h1>
 
     <!-- Sticky Campus Location & Tab Bar -->
-    <div class="app-topbar glass-panel">
+    <div class="app-topbar">
       <div class="location-picker-wrap">
-        <label for="active-location-select" class="location-label">Delivering to Campus Block:</label>
+        <label for="active-location-select" class="location-label">Delivering to Block:</label>
         <select id="active-location-select" name="active_location" class="location-select"></select>
-        <span id="active-eta-pill" class="eta-pill">⚡ 12 min ETA</span>
+        <span id="active-eta-pill" class="eta-pill">12 min ETA</span>
         <span id="sync-status-pill" class="sync-pill"><span class="dot-pulse" aria-hidden="true"></span> Live Cloud Sync</span>
       </div>
 
       <div class="app-subtabs" role="tablist" aria-label="Student App Sections">
         <button type="button" role="tab" aria-selected="true" class="subtab is-active" data-app-tab="catalog">All Campus</button>
-        <button type="button" role="tab" aria-selected="false" class="subtab" data-app-tab="food">🍔 Food &amp; Mess Skipper</button>
-        <button type="button" role="tab" aria-selected="false" class="subtab" data-app-tab="essentials">⚡ Pens, Snacks &amp; Drinks</button>
-        <button type="button" role="tab" aria-selected="false" class="subtab" data-app-tab="print">🖨️ Print Studio</button>
-        <button type="button" role="tab" aria-selected="false" class="subtab" data-app-tab="orders">📦 Live Orders <span id="active-orders-badge" class="mini-badge">0</span></button>
+        <button type="button" role="tab" aria-selected="false" class="subtab" data-app-tab="food">Food &amp; Mess Skipper</button>
+        <button type="button" role="tab" aria-selected="false" class="subtab" data-app-tab="essentials">Pens, Snacks &amp; Drinks</button>
+        <button type="button" role="tab" aria-selected="false" class="subtab" data-app-tab="print">Print Studio</button>
+        <button type="button" role="tab" aria-selected="false" class="subtab" data-app-tab="orders">Live Orders <span id="active-orders-badge" class="mini-badge">0</span></button>
       </div>
     </div>
 
@@ -91,19 +91,19 @@
 
         <div class="category-chips" role="group" aria-label="Filter by category">
           <button type="button" class="chip is-active" data-category="all">Everything</button>
-          <button type="button" class="chip" data-category="stationery">🖊️ Pens &amp; Stationery</button>
-          <button type="button" class="chip" data-category="snacks">🥨 Snacks</button>
-          <button type="button" class="chip" data-category="drinks">🥤 Cold Drinks</button>
-          <button type="button" class="chip" data-category="meals">🍱 Mess Alternatives</button>
-          <button type="button" class="chip" data-category="street-food">🍔 Canteen Fast Food</button>
-          <button type="button" class="chip" data-category="night-canteen">🌙 Night Canteen</button>
+          <button type="button" class="chip" data-category="stationery">Pens &amp; Stationery</button>
+          <button type="button" class="chip" data-category="snacks">Snacks</button>
+          <button type="button" class="chip" data-category="drinks">Cold Drinks</button>
+          <button type="button" class="chip" data-category="meals">Mess Alternatives</button>
+          <button type="button" class="chip" data-category="street-food">Canteen Fast Food</button>
+          <button type="button" class="chip" data-category="night-canteen">Night Canteen</button>
         </div>
       </div>
 
       <div class="print-promo-banner">
         <div>
           <p class="banner-title">Need an urgent PDF or assignment printout?</p>
-          <p class="banner-sub">Upload your file &rarr; Shopkeeper prints it &rarr; <strong>Pick up with zero wait</strong> OR <strong>Get it delivered to your hostel</strong>.</p>
+          <p class="banner-sub">Upload your file &rarr; Shopkeeper prints it &rarr; <strong>Pick up with zero wait</strong> or <strong>deliver to your hostel</strong>.</p>
         </div>
         <button type="button" class="btn-primary" data-app-tab="print">Open Print Studio &rarr;</button>
       </div>
@@ -114,10 +114,11 @@
     <!-- PRINT & XEROX STUDIO PANEL -->
     <section id="app-panel-print" class="app-panel" aria-label="Print and Xerox Studio" hidden>
       <div class="print-studio-layout">
-        <form id="print-job-form" class="print-form-card glass-panel" enctype="multipart/form-data">
+        <form id="print-job-form" class="print-form-card" enctype="multipart/form-data">
           <div class="panel-head">
+            <span class="section-index">Central Library Hub</span>
             <h2>Zwinkit Print &amp; Xerox Studio</h2>
-            <p>Partnered with <strong>Sandip Xerox &amp; Print Studio</strong> (beside Central Library). Upload once—never stand in a submission-day line again.</p>
+            <p>Partnered with <strong>Sandip Xerox &amp; Print Studio</strong> (beside Central Library). Upload once and skip submission-day counter lines.</p>
           </div>
 
           <div class="form-group">
@@ -125,13 +126,13 @@
             <div id="print-dropzone" class="dropzone">
               <input type="file" id="print-file-input" name="document" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg,.txt">
               <div class="dropzone-content">
-                <span class="dropzone-icon" aria-hidden="true">📄</span>
+                <span class="dropzone-icon" aria-hidden="true">[ PDF / DOC / IMG ]</span>
                 <p id="dropzone-filename">Drop your assignment PDF here or click to browse</p>
-                <span class="hint">Auto-detects PDF page count &bull; Max 15 MB</span>
+                <span class="hint">Auto-detects PDF page count / Max 15 MB</span>
               </div>
             </div>
             <button type="button" id="use-sample-pdf-btn" class="btn-ghost btn-sm">
-              Use Sample File (EE_Project_Report.pdf — 14 pages)
+              Use Sample File (EE_Project_Report.pdf, 14 pages)
             </button>
           </div>
 
@@ -177,11 +178,11 @@
             <div class="radio-grid">
               <label class="choice-card" for="fulfill-pickup">
                 <input type="radio" id="fulfill-pickup" name="fulfillment" value="pickup" checked>
-                <span><strong>Self-Pickup at Xerox Hub</strong> (Ready in 10 mins &bull; ₹0 fee)</span>
+                <span><strong>Self-Pickup at Xerox Hub</strong> (Ready in 10 mins / ₹0 fee)</span>
               </label>
               <label class="choice-card" for="fulfill-delivery">
                 <input type="radio" id="fulfill-delivery" name="fulfillment" value="delivery">
-                <span><strong>Deliver to Hostel / Block</strong> (Runner drop &bull; +₹12)</span>
+                <span><strong>Deliver to Hostel / Block</strong> (Runner drop / +₹12)</span>
               </label>
             </div>
           </fieldset>
@@ -209,12 +210,13 @@
           </div>
 
           <button type="submit" id="submit-print-btn" class="btn-primary btn-lg btn-full">
-            Send to Xerox Queue &bull; Pay <span id="print-btn-total">₹20</span>
+            Send to Xerox Queue / Pay <span id="print-btn-total">₹20</span>
           </button>
         </form>
 
-        <aside class="print-summary-card glass-panel">
-          <h3>Live Print Estimate</h3>
+        <aside class="print-summary-card">
+          <span class="section-index">Live Estimate</span>
+          <h3>Print Job Ledger</h3>
           <dl class="bill-list">
             <div><dt>Document</dt><dd id="summary-file">Sample or uploaded file</dd></div>
             <div><dt>Pages &times; Copies</dt><dd id="summary-pages">10 &times; 1</dd></div>
@@ -226,7 +228,7 @@
           </dl>
           <div class="print-assurance">
             <h4>Zero Counter Crowd Guarantee</h4>
-            <p>You get an instant token (e.g. <code>ZWK-1046</code>) and live tracker updates as soon as printing finishes.</p>
+            <p>You receive an instant queue token (e.g. <code>ZWK-1046</code>) and live status updates as soon as printing finishes.</p>
           </div>
         </aside>
       </div>
@@ -236,7 +238,8 @@
     <section id="app-panel-orders" class="app-panel" aria-label="My Live Orders" hidden>
       <div class="panel-head-row">
         <div>
-          <h2>Your Campus Live Orders</h2>
+          <span class="section-index">Live Dispatch Feed</span>
+          <h2>Your Campus Orders</h2>
           <p>Real-time status synced directly with Sandip University canteens, marts, and Xerox hub.</p>
         </div>
         <button type="button" id="refresh-orders-btn" class="btn-outline btn-sm">Refresh Status</button>
@@ -245,19 +248,32 @@
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Zwinkit Student App</strong>: Sandip University, Nashik (Mahiravani).</p>
+      <div class="footer-links">
+        <a href="./index.html">Campus Site</a>
+        <a href="./shopkeeper.html">Shopkeeper Portal</a>
+        <a href="https://satyamkumar.me/" rel="noopener noreferrer">Portfolio</a>
+        <a href="https://satyamkumar.me/privacy.html" rel="noopener noreferrer">Privacy</a>
+        <a href="https://satyamkumar.me/terms.html" rel="noopener noreferrer">Terms</a>
+      </div>
+    </div>
+  </footer>
+
   <!-- Mobile App Bottom Navigation Bar (Strictly Student Actions) -->
   <nav class="mobile-bottom-nav" aria-label="Student Mobile Navigation">
     <button type="button" class="mobile-nav-btn is-active" data-app-tab="catalog">
-      <span aria-hidden="true">⚡</span><span>Explore</span>
+      <span>01</span><span>Explore</span>
     </button>
     <button type="button" class="mobile-nav-btn" data-app-tab="food">
-      <span aria-hidden="true">🍔</span><span>Food</span>
+      <span>02</span><span>Food</span>
     </button>
     <button type="button" class="mobile-nav-btn" data-app-tab="print">
-      <span aria-hidden="true">🖨️</span><span>Print</span>
+      <span>03</span><span>Print</span>
     </button>
     <button type="button" class="mobile-nav-btn" data-app-tab="orders">
-      <span aria-hidden="true">📦</span><span>Orders</span>
+      <span>04</span><span>Orders</span>
     </button>
   </nav>
 
@@ -280,7 +296,7 @@
 
       <div id="cart-empty-state" class="cart-empty" hidden>
         <p>Your campus bag is empty.</p>
-        <p class="hint">Add pens, snacks, cold drinks, or canteen meals—all delivered in one drop!</p>
+        <p class="hint">Add pens, snacks, cold drinks, or canteen meals: all delivered in one drop.</p>
       </div>
 
       <div id="cart-filled-state">
@@ -346,7 +362,7 @@
           <p id="checkout-error" class="form-error" role="alert" hidden></p>
 
           <button type="submit" id="place-order-btn" class="btn-primary btn-lg btn-full">
-            Place Campus Order &bull; <span id="checkout-btn-total">₹0</span>
+            Place Campus Order / <span id="checkout-btn-total">₹0</span>
           </button>
         </form>
       </div>
@@ -356,8 +372,8 @@
   <!-- NATIVE MODAL DIALOG 2: ORDER CONFIRMATION RECEIPT -->
   <dialog id="receipt-dialog" closedby="any" aria-labelledby="receipt-dialog-title">
     <div class="dialog-shell receipt-shell">
-      <div class="receipt-badge" aria-hidden="true">✅</div>
-      <h1 id="receipt-dialog-title">Order Confirmed!</h1>
+      <div class="receipt-status">Confirmed</div>
+      <h1 id="receipt-dialog-title">Order Queued</h1>
       <p id="receipt-subtitle" class="receipt-sub">Zero phone-call wait. Sent straight to the vendor queue.</p>
       <dl class="bill-list">
         <div><dt>Order ID</dt><dd id="receipt-id" class="mono-id">ZWK-1045</dd></div>
