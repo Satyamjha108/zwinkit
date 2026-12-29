@@ -1,10 +1,12 @@
-const CACHE_NAME = 'zwinkit-v2';
+const CACHE_NAME = 'zwinkit-v3';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './app.html',
   './shopkeeper.html',
   './css/styles.css',
+  './kinetic.css',
+  './kinetic.js',
   './js/store.js',
   './js/landing.js',
   './js/student.js',
